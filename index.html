@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卒業旅行しおり（大阪・京都）同期テスト</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input, button { padding: 8px 12px; font-size: 14px; }
+    ul { padding-left: 20px; }
+    .ok { color: #0a7a28; font-weight: bold; }
+    .err { color: #b00020; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>卒業旅行しおり（2027/3/14〜17）同期テスト</h1>
+
+  <div class="card">
+    <div>接続状態: <span id="status">初期化中...</span></div>
+    <div class="row" style="margin-top: 10px;">
+      <label>あなた:
+        <select id="memberSelect">
+          <option value="石破慶治">石破慶治</option>
+          <option value="林陽道">林陽道</option>
+          <option value="堀之内大都">堀之内大都</option>
+          <option value="足澤歌喜">足澤歌喜</option>
+          <option value="前田慶次">前田慶次</option>
+        </select>
+      </label>
+      <button id="joinBtn" type="button">オンライン参加</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>オンライン中のメンバー</h2>
+    <ul id="presenceList"><li>読み込み中...</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>共有メモ</h2>
+    <div class="row">
+      <input id="memoInput" type="text" placeholder="例: USJの集合は8:00" style="flex: 1;" />
+      <button id="saveMemoBtn" type="button">送信</button>
+    </div>
+    <ul id="memoList"><li>読み込み中...</li></ul>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getDatabase, ref, set, push, onValue, onDisconnect, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCOr-BkLz9KV75Q3-MrAXP0_YUyn0upiQU",
+      authDomain: "sotugyouryokou-5a018.firebaseapp.com",
+      databaseURL: "https://sotugyouryokou-5a018-default-rtdb.firebaseio.com/",
+      projectId: "sotugyouryokou-5a018"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const statusEl = document.getElementById("status");
+    const memberSelect = document.getElementById("memberSelect");
+    const joinBtn = document.getElementById("joinBtn");
+    const presenceList = document.getElementById("presenceList");
+    const memoInput = document.getElementById("memoInput");
+    const saveMemoBtn = document.getElementById("saveMemoBtn");
+    const memoList = document.getElementById("memoList");
+
+    let currentUid = null;
+
+    signInAnonymously(auth).catch((err) => {
+      statusEl.textContent = "認証エラー: " + err.code;
+      statusEl.className = "err";
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) return;
+      currentUid = user.uid;
+      statusEl.textContent = "匿名ログイン済み (UID: " + user.uid.slice(0, 8) + "...)";
+      statusEl.className = "ok";
+      startListeners();
+    });
+
+    function setPresence() {
+      if (!currentUid) return;
+      const member = memberSelect.value;
+      const pRef = ref(db, "trips/2027-osaka-kyoto/presence/" + currentUid);
+      onDisconnect(pRef).remove();
+      set(pRef, {
+        name: member,
+        online: true,
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    joinBtn.addEventListener("click", setPresence);
+
+    saveMemoBtn.addEventListener("click", async () => {
+      const text = memoInput.value.trim();
+      if (!text || !currentUid) return;
+      const mRef = push(ref(db, "trips/2027-osaka-kyoto/memos"));
+      await set(mRef, {
+        author: memberSelect.value,
+        text,
+        createdAt: serverTimestamp()
+      });
+      memoInput.value = "";
+    });
+
+    function startListeners() {
+      onValue(ref(db, "trips/2027-osaka-kyoto/presence"), (snap) => {
+        const val = snap.val() || {};
+        const names = Object.values(val).map((v) => `${v.name}（オンライン）`);
+        presenceList.innerHTML = names.length
+          ? names.map((n) => `<li>${n}</li>`).join("")
+          : "<li>誰もオンラインではありません</li>";
+      });
+
+      onValue(ref(db, "trips/2027-osaka-kyoto/memos"), (snap) => {
+        const val = snap.val() || {};
+        const items = Object.values(val).reverse();
+        memoList.innerHTML = items.length
+          ? items.map((m) => `<li><strong>${m.author}:</strong> ${m.text}</li>`).join("")
+          : "<li>メモはまだありません</li>";
+      });
+    }
+  </script>
+</body>
+</html>
