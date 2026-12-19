@@ -41,9 +41,9 @@
           <div class="flex flex-wrap gap-2 mt-3 text-xs">
             <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">宿：Koti Sopo Universal Bay 2 by Liaison</span>
             <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">保険：au損保</span>
-            <span id="sync-badge" class="px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15">
+            <button id="sync-badge" type="button" class="px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15 hover:bg-white/15 cursor-pointer" title="クリックでGoogleログイン">
               <i class="fa-solid fa-circle-dot mr-1"></i>ログイン待ち
-            </span>
+            </button>
           </div>
         </div>
 
@@ -86,70 +86,86 @@
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-    <!-- 1. 日程・宿泊 -->
-    <section id="panel-schedule" class="tab-panel space-y-4">
+    <!-- 1. 日程・宿泊（タイムライン表示） -->
+    <section id="panel-schedule" class="tab-panel space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <span class="text-xs font-bold text-rowing-700 bg-rowing-50 px-2.5 py-1 rounded-full">宿泊先情報</span>
-          <h2 class="text-lg font-black text-rowing-900 mt-2">Koti Sopo Universal Bay 2 by Liaison</h2>
-          <p class="text-sm text-slate-600">〒552-0007 大阪府大阪市港区弁天 5-7-24（2027年3月14日〜3月17日・3泊4日・5名）</p>
-          <p class="text-xs text-slate-500 mt-1">※チェックイン・チェックアウト時刻や鍵の受け取り方法は確定次第、共有メモへ追記。</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rowing-700 bg-rowing-50 px-2.5 py-1 rounded-full">
+            <i class="fa-solid fa-hotel"></i> 宿泊拠点（3泊4日・5名）
+          </span>
+          <h2 class="text-lg sm:text-xl font-black text-rowing-900 mt-2">Koti Sopo Universal Bay 2 by Liaison</h2>
+          <p class="text-sm text-slate-600 mt-0.5">〒552-0007 大阪府大阪市港区弁天 5-7-24</p>
+          <p class="text-xs text-slate-500 mt-1">チェックイン／鍵の受け取り詳細は確定次第、共有メモへ追記。</p>
         </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" data-copy="〒552-0007 大阪府大阪市港区弁天 5-7-24 Koti Sopo Universal Bay 2 by Liaison" class="copy-btn px-3.5 py-2 rounded-xl bg-sky-50 text-rowing-800 text-xs font-bold hover:bg-sky-100 border border-sky-200">
-            <i class="fa-regular fa-copy mr-1"></i>住所コピー
-          </button>
-        </div>
+        <button type="button" data-copy="〒552-0007 大阪府大阪市港区弁天 5-7-24 Koti Sopo Universal Bay 2 by Liaison" class="copy-btn px-3.5 py-2 rounded-xl bg-sky-50 text-rowing-800 text-xs font-bold hover:bg-sky-100 border border-sky-200 shrink-0">
+          <i class="fa-regular fa-copy mr-1"></i>住所をコピー
+        </button>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-4">
+      <div class="space-y-4">
+        <!-- DAY 1 -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-black text-rowing-800">DAY 1：3月14日（日）</h3>
-            <span class="text-xs text-slate-500">米子 → 大阪・堺</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-rowing-800 text-white text-xs font-black tracking-wide">DAY 1</span>
+              <h3 class="font-black text-rowing-900 text-base sm:text-lg">3月14日（日）米子 → 大阪・堺</h3>
+            </div>
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">高速バス・防災学習・カレー</span>
           </div>
-          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
-            <li><strong>6:25</strong> 米子駅集合／<strong>6:45発</strong> 高速バス（弁天営業所 10:45着・5,400円）</li>
-            <li>昼食後、駅・施設周辺のコインロッカー利用（目安 1,000円）</li>
-            <li>堺市総合防災センター（災害学習・14:00〜15:30目安）</li>
-            <li>大阪市内を巡ったのち宿泊先へチェックイン／夕食はカレー作り</li>
-          </ul>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">06:25</span><span class="text-slate-700">米子駅集合（06:45発 高速バス → 弁天営業所 10:45着／5,400円）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">昼前後</span><span class="text-slate-700">昼食・コインロッカー利用（目安 1,000円）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">14:00〜</span><span class="text-slate-700">堺市総合防災センター（災害学習・15:30目安）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">夜</span><span class="text-slate-700">大阪市内散策 → チェックイン → 夕食はカレー作り</span></li>
+          </ol>
         </div>
 
+        <!-- DAY 2 -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-black text-rowing-800">DAY 2：3月15日（月）</h3>
-            <span class="text-xs text-slate-500">ひらかたパーク・舞洲BBQ</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-rowing-800 text-white text-xs font-black tracking-wide">DAY 2</span>
+              <h3 class="font-black text-rowing-900 text-base sm:text-lg">3月15日（月）ひらかたパーク・舞洲BBQ</h3>
+            </div>
+            <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full">OB/OG合流予定</span>
           </div>
-          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
-            <li>弁天町駅 → 枚方公園駅（目安 600円）／ひらかたパーク（目安 5,300円）</li>
-            <li><strong>17:00〜21:00</strong> BBQ（The Day BBQ Osaka・OB/OG先輩方と合流予定）</li>
-            <li>舞洲アクティブバス利用後、Koti Sopo Universal Bay 2 by Liaisonへ帰宿</li>
-          </ul>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">朝〜昼</span><span class="text-slate-700">弁天町駅 → 枚方公園駅（目安 600円）／ひらかたパーク（目安 5,300円）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-amber-700 tabular-nums">17:00〜</span><span class="text-slate-700">BBQ（The Day BBQ Osaka・21:00まで／先輩方と合流予定）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">夜</span><span class="text-slate-700">舞洲アクティブバス利用後、宿へ帰着</span></li>
+          </ol>
         </div>
 
+        <!-- DAY 3 -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-black text-rowing-800">DAY 3：3月16日（火）</h3>
-            <span class="text-xs text-slate-500">京都観光・調整枠</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-rowing-800 text-white text-xs font-black tracking-wide">DAY 3</span>
+              <h3 class="font-black text-rowing-900 text-base sm:text-lg">3月16日（火）京都観光・調整枠</h3>
+            </div>
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">乗り放題・自由夕食</span>
           </div>
-          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
-            <li>弁天町駅 → 大阪駅 → 京都駅（往復ルートは当日混雑に合わせて調整）</li>
-            <li>京都観光（地下鉄・バス乗り放題 1,100円／拝観・入場料目安 3,000円）</li>
-            <li>先輩方との合流・調整枠／夕食は5名で相談して決定</li>
-          </ul>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">朝</span><span class="text-slate-700">弁天町駅 → 大阪駅 → 京都駅（混雑状況を見てルート調整）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">日中</span><span class="text-slate-700">京都観光（地下鉄・バス乗り放題 1,100円／拝観・入場目安 3,000円）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">夜</span><span class="text-slate-700">先輩方との合流・調整枠／夕食は5名で相談して決定</span></li>
+          </ol>
         </div>
 
+        <!-- DAY 4 -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-black text-rowing-800">DAY 4：3月17日（水）</h3>
-            <span class="text-xs text-slate-500">大阪 → 米子帰着</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-rowing-800 text-white text-xs font-black tracking-wide">DAY 4</span>
+              <h3 class="font-black text-rowing-900 text-base sm:text-lg">3月17日（水）大阪 → 米子帰着</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">帰路・解散</span>
           </div>
-          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
-            <li>カップヌードルミュージアム（体験学習・事前予約状況を確認）</li>
-            <li>大阪市内でお土産・軽食後、<strong>15:20</strong> 弁天営業所付近集合</li>
-            <li><strong>15:50</strong> 弁天営業所発 高速バス → <strong>20:00</strong> 米子駅着・解散</li>
-          </ul>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">午前</span><span class="text-slate-700">カップヌードルミュージアム（体験学習・予約状況を確認）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">15:20</span><span class="text-slate-700">弁天営業所付近集合（お土産・軽食後）</span></li>
+            <li class="flex gap-3"><span class="w-16 shrink-0 font-black text-rowing-700 tabular-nums">15:50</span><span class="text-slate-700">高速バス出発 → <strong>20:00</strong> 米子駅着・解散</span></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -213,9 +229,12 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-base font-black text-rowing-900">事前集金チェック（端末保存）</h3>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-rowing-900">事前集金チェック</h3>
+            <p id="collect-mode-note" class="text-xs text-slate-500">Googleログインで5名リアルタイム同期（未ログイン時は端末内表示）</p>
+          </div>
           <span id="collect-summary" class="text-xs font-bold text-rowing-700 bg-rowing-50 px-3 py-1 rounded-full">完了：0 / 5名</span>
         </div>
         <div id="collect-list" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm"></div>
@@ -353,48 +372,96 @@
       });
     });
 
-    // 事前集金チェック（localStorage）
-    const members = ['石破慶治', '林陽道', '堀之内大都', '足澤歌喜', '前田慶次'];
+    // 事前集金チェック（未ログイン時はlocalStorage、ログイン後はFirebaseと同期）
+    const members = [
+      { name: '石破慶治', key: 'ishiba' },
+      { name: '林陽道', key: 'hayashi' },
+      { name: '堀之内大都', key: 'horinouchi' },
+      { name: '足澤歌喜', key: 'ashizawa' },
+      { name: '前田慶次', key: 'maeda' }
+    ];
     const storageKey = 'sotugyouryokou_collect_2027';
     const collectList = document.getElementById('collect-list');
     const collectSummary = document.getElementById('collect-summary');
     let paidState = {};
+    let remoteCollections = {};
+    let isRemoteSyncActive = false;
+
     try {
       paidState = JSON.parse(localStorage.getItem(storageKey) || '{}');
     } catch {
       paidState = {};
     }
 
-    function renderCollect() {
+    window.renderCollect = function renderCollect() {
       if (!collectList) return;
       collectList.innerHTML = '';
       let paidCount = 0;
-      members.forEach((name) => {
-        const checked = Boolean(paidState[name]);
+
+      members.forEach(({ name, key }) => {
+        const remoteItem = remoteCollections[key];
+        const checked = isRemoteSyncActive ? Boolean(remoteItem?.paid) : Boolean(paidState[name]);
         if (checked) paidCount += 1;
+
         const label = document.createElement('label');
-        label.className = `flex items-center gap-2 p-3 rounded-xl border cursor-pointer select-none ${
+        label.className = `flex flex-col gap-1 p-3 rounded-xl border cursor-pointer select-none ${
           checked ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'
         }`;
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center gap-2';
+
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.checked = checked;
         input.className = 'rounded accent-rowing-700';
-        input.addEventListener('change', () => {
-          paidState[name] = input.checked;
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(paidState));
-          } catch {}
-          renderCollect();
+        input.addEventListener('change', async () => {
+          const nextChecked = input.checked;
+          if (isRemoteSyncActive && typeof window.saveCollectionToFirebase === 'function') {
+            const ok = await window.saveCollectionToFirebase(key, nextChecked);
+            if (!ok) renderCollect();
+          } else {
+            paidState[name] = nextChecked;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(paidState));
+            } catch {}
+            renderCollect();
+            showToast('端末内に保存しました（Googleログインで共有同期）');
+          }
         });
+
         const span = document.createElement('span');
         span.className = 'font-bold text-xs sm:text-sm';
         span.textContent = name;
-        label.append(input, span);
+        topRow.append(input, span);
+
+        const meta = document.createElement('div');
+        meta.className = 'text-[10px] text-slate-500 pl-5 truncate';
+        if (isRemoteSyncActive && remoteItem?.updatedBy) {
+          meta.textContent = `更新：${remoteItem.updatedBy}`;
+        } else {
+          meta.textContent = isRemoteSyncActive ? '未更新' : '端末保存';
+        }
+
+        label.append(topRow, meta);
         collectList.append(label);
       });
+
       if (collectSummary) collectSummary.textContent = `完了：${paidCount} / ${members.length}名`;
-    }
+    };
+
+    window.setRemoteCollections = function setRemoteCollections(data, active) {
+      remoteCollections = data || {};
+      isRemoteSyncActive = Boolean(active);
+      const noteEl = document.getElementById('collect-mode-note');
+      if (noteEl) {
+        noteEl.textContent = isRemoteSyncActive
+          ? 'Googleログイン中：5名でリアルタイム同期しています'
+          : 'Googleログインで5名リアルタイム同期（未ログイン時は端末内表示）';
+      }
+      renderCollect();
+    };
+
     renderCollect();
 
     // カウントダウン（出発前 → 旅行中 → 終了後）
@@ -454,6 +521,7 @@
       ref,
       onValue,
       push,
+      set,
       remove
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
@@ -483,26 +551,57 @@
     const memoList = document.getElementById("memo-list");
 
     let unsubscribeMemos = null;
+    let unsubscribeCollections = null;
     let currentUser = null;
 
-    loginBtn?.addEventListener("click", async () => {
+    async function handleGoogleLogin() {
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
         console.error(err);
         alert("Googleログインに失敗しました。ChromeやSafariなどの標準ブラウザで開いているか確認してください。");
       }
+    }
+
+    loginBtn?.addEventListener("click", handleGoogleLogin);
+    syncBadge?.addEventListener("click", () => {
+      if (!currentUser) handleGoogleLogin();
     });
 
     logoutBtn?.addEventListener("click", async () => {
       await signOut(auth);
     });
 
+    window.saveCollectionToFirebase = async function saveCollectionToFirebase(memberKey, paid) {
+      if (!currentUser) {
+        alert("集金状況を保存するにはGoogleログインが必要です。");
+        return false;
+      }
+      try {
+        await set(ref(db, `collections/${memberKey}`), {
+          paid: Boolean(paid),
+          updatedBy: currentUser.displayName || currentUser.email || "メンバー",
+          updatedUid: currentUser.uid,
+          updatedAt: Date.now()
+        });
+        showToast("集金状況を同期しました");
+        return true;
+      } catch (err) {
+        console.error(err);
+        alert("集金状況の保存に失敗しました。Firebaseのデータベースルールを確認してください。");
+        return false;
+      }
+    };
+
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (unsubscribeMemos) {
         unsubscribeMemos();
         unsubscribeMemos = null;
+      }
+      if (unsubscribeCollections) {
+        unsubscribeCollections();
+        unsubscribeCollections = null;
       }
 
       if (user) {
@@ -516,10 +615,11 @@
         memoInput.disabled = false;
         memoSubmit.disabled = false;
         startMemoSync();
+        startCollectionSync();
       } else {
         authStatusEl.textContent = "共有メモを利用するにはGoogleログインが必要です";
         if (syncBadge) {
-          syncBadge.className = "px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15";
+          syncBadge.className = "px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15 hover:bg-white/15 cursor-pointer";
           syncBadge.innerHTML = '<i class="fa-solid fa-circle-dot mr-1"></i>ログイン待ち';
         }
         loginBtn?.classList.remove("hidden");
@@ -527,6 +627,7 @@
         memoInput.disabled = true;
         memoSubmit.disabled = true;
         memoList.innerHTML = '<li class="py-3 text-slate-400">ログインすると共有メモが表示されます。</li>';
+        window.setRemoteCollections?.({}, false);
       }
     });
 
@@ -544,6 +645,13 @@
       });
       memoInput.value = "";
     });
+
+    function startCollectionSync() {
+      const colRef = ref(db, "collections");
+      unsubscribeCollections = onValue(colRef, (snapshot) => {
+        window.setRemoteCollections?.(snapshot.val() || {}, true);
+      });
+    }
 
     function startMemoSync() {
       const memosRef = ref(db, "memos");
