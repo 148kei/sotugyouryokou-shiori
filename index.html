@@ -220,7 +220,12 @@
         <div class="relative pl-6 border-l-2 border-sky-200 space-y-4 ml-2">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">朝食（自炊・共有財）→ 弁天駅 ⇒ 枚方公園駅（600円）</h3></div>
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">ひらかたパーク</h3><p class="text-xs text-slate-600 mt-1">事前集金 5,300円／昼食目安 2,000円（自費）</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="font-num font-extrabold text-sm text-orange-700 bg-orange-50 px-2 py-0.5 rounded-lg">17:00 - 21:00</span><h3 class="font-bold text-slate-800 mt-1">BBQ《THEDAYBARBEQUEOSAKA》</h3><p class="text-xs text-slate-600 mt-1">1人1,500円＋先輩分調整。帰路は桜島駅 ⇒ 弁天駅（180円）。</p></div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100">
+            <span class="font-num font-extrabold text-sm text-orange-700 bg-orange-50 px-2 py-0.5 rounded-lg">17:00 - 21:00</span>
+            <h3 class="font-bold text-slate-800 mt-1">BBQ《The Day BBQ Osaka》</h3>
+            <p class="text-xs text-slate-600 mt-1">大阪府大阪市此花区北港緑地2丁目3-75／1人1,500円＋先輩分調整。</p>
+            <p class="text-xs text-slate-500 mt-1">移動目安：枚方公園駅 → 京橋駅 → 西九条駅 → バス81号（舞洲方面）で約1時間30分。帰路は桜島駅 ⇒ 弁天駅（180円）。</p>
+          </div>
         </div>
       </div>
 
@@ -249,12 +254,17 @@
       </div>
     </section>
 
-    <!-- 2. 共有メモ -->
+    <!-- 2. 共有メモ（Firebase Realtime Database 同期） -->
     <section id="panel-memos" class="tab-panel">
-      <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2 mb-4">
-        <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-comments"></i></span>
-        共有メモ
-      </h2>
+      <div class="flex items-center justify-between mb-4 gap-2">
+        <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-comments"></i></span>
+          共有メモ
+        </h2>
+        <span id="sync-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+          接続中...
+        </span>
+      </div>
 
       <form id="memo-form" class="bg-white rounded-2xl p-3.5 shadow-sm border border-sky-100 mb-4 flex flex-col sm:flex-row gap-2">
         <select id="memo-author" class="bg-sky-50/60 border border-sky-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700">
@@ -271,8 +281,8 @@
       </form>
 
       <div id="memo-list" class="space-y-2.5"></div>
-      <p class="text-[11px] text-slate-400 text-center mt-4">
-        ※この版はブラウザ内（localStorage）に保存されます。
+      <p id="memo-notice" class="text-[11px] text-slate-400 text-center mt-4">
+        Firebase Realtime Database（sotugyouryokou-5a018）と同期中
       </p>
     </section>
 
@@ -401,19 +411,34 @@
         document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === `sub-${target}`));
       });
     });
+  </script>
 
-    // Memos (localStorage)
-    const MEMO_KEY = 'boat_trip_2027_memos_v1';
-    let memos = [];
-    try {
-      memos = JSON.parse(localStorage.getItem(MEMO_KEY) || '[]');
-    } catch (e) {
-      memos = [];
-    }
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getDatabase, ref, push, remove, onValue, query, orderByChild } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-    function saveMemos() {
-      try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos)); } catch (e) {}
-    }
+    const firebaseConfig = {
+      apiKey: "AIzaSyCOr-BkLz9KV75Q3-MrAXP0_YUyn0upiQU",
+      authDomain: "sotugyouryokou-5a018.firebaseapp.com",
+      databaseURL: "https://sotugyouryokou-5a018-default-rtdb.firebaseio.com",
+      projectId: "sotugyouryokou-5a018",
+      storageBucket: "sotugyouryokou-5a018.firebasestorage.app",
+      messagingSenderId: "444542737653",
+      appId: "1:444542737653:web:4379a203ba36e4173f79bc",
+      measurementId: "G-E205KL51F0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const badge = document.getElementById('sync-badge');
+    const notice = document.getElementById('memo-notice');
+    const listEl = document.getElementById('memo-list');
+    const formEl = document.getElementById('memo-form');
+    const authorEl = document.getElementById('memo-author');
+    const inputEl = document.getElementById('memo-input');
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -421,46 +446,81 @@
       }[m]));
     }
 
-    function renderMemos() {
-      const list = document.getElementById('memo-list');
-      if (!memos.length) {
-        list.innerHTML = '<div class="bg-white rounded-2xl p-4 text-xs text-slate-400 border border-sky-100">まだメモはありません。</div>';
+    function setBadge(text, cls) {
+      badge.textContent = text;
+      badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${cls}`;
+    }
+
+    function renderList(items) {
+      if (!items.length) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl p-4 text-xs text-slate-400 border border-sky-100">まだ共有メモはありません。</div>';
         return;
       }
-      list.innerHTML = memos.map((m, idx) => `
+      listEl.innerHTML = items.map(m => `
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-sky-100 flex items-start justify-between gap-3">
           <div>
-            <div class="text-xs font-bold text-rowing-700">${escapeHtml(m.author)}</div>
-            <div class="text-sm text-slate-800 mt-0.5 whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+            <div class="text-xs font-bold text-rowing-700">${escapeHtml(m.author || 'メンバー')}</div>
+            <div class="text-sm text-slate-800 mt-0.5 whitespace-pre-wrap">${escapeHtml(m.text || '')}</div>
           </div>
-          <button data-idx="${idx}" class="memo-del text-slate-300 hover:text-rose-500 text-xs p-1" title="削除">
+          <button data-id="${escapeHtml(m.id)}" class="memo-del text-slate-300 hover:text-rose-500 text-xs p-1" title="削除">
             <i class="fa-regular fa-trash-can"></i>
           </button>
         </div>
       `).join('');
 
-      list.querySelectorAll('.memo-del').forEach(btn => {
-        btn.addEventListener('click', () => {
-          memos.splice(Number(btn.dataset.idx), 1);
-          saveMemos();
-          renderMemos();
+      listEl.querySelectorAll('.memo-del').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await remove(ref(db, `memos/${btn.dataset.id}`));
+          } catch (err) {
+            notice.textContent = `削除に失敗しました: ${err.message}`;
+          }
         });
       });
     }
 
-    document.getElementById('memo-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const author = document.getElementById('memo-author').value;
-      const input = document.getElementById('memo-input');
-      const text = input.value.trim();
-      if (!text) return;
-      memos.unshift({ author, text, createdAt: Date.now() });
-      input.value = '';
-      saveMemos();
-      renderMemos();
+    const memosQuery = query(ref(db, 'memos'), orderByChild('createdAt'));
+    onValue(memosQuery, (snap) => {
+      const val = snap.val() || {};
+      const items = Object.entries(val)
+        .map(([id, data]) => ({ id, ...data }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderList(items);
+    }, (err) => {
+      setBadge('読み込みエラー', 'bg-rose-100 text-rose-700');
+      notice.textContent = `ルールまたは接続を確認してください: ${err.message}`;
     });
 
-    renderMemos();
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setBadge('リアルタイム同期中', 'bg-emerald-100 text-emerald-700');
+        notice.textContent = 'Chromeとスマホでリアルタイム同期されます。';
+      } else {
+        setBadge('匿名認証待ち', 'bg-amber-100 text-amber-800');
+      }
+    });
+
+    signInAnonymously(auth).catch((err) => {
+      setBadge('認証エラー', 'bg-rose-100 text-rose-700');
+      notice.textContent = 'Authentication で「匿名」を有効にしてください。';
+      console.error(err);
+    });
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      try {
+        await push(ref(db, 'memos'), {
+          author: authorEl.value,
+          text,
+          createdAt: Date.now()
+        });
+        inputEl.value = '';
+      } catch (err) {
+        notice.textContent = `送信に失敗しました: ${err.message}`;
+      }
+    });
   </script>
 </body>
 </html>
