@@ -1,326 +1,237 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027年 ボート部 卒業旅行 しおり｜大阪・京都 3泊4日</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>米子西高校ボート部 卒業旅行のしおり（2027年3月）</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
-            num: ['"Inter"', 'sans-serif'],
-          },
           colors: {
             rowing: {
-              900: '#0a192f',
-              800: '#0f2c59',
-              700: '#16488a',
-              600: '#1d63b8',
-              500: '#0284c7',
-              400: '#38bdf8',
-              100: '#e0f2fe',
               50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e'
             }
           }
         }
       }
-    }
+    };
   </script>
-  <style>
-    body {
-      background-color: #f0f9ff;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tab-panel, .sub-panel { display: none; }
-    .tab-panel.active, .sub-panel.active {
-      display: block;
-      animation: fadeSlideUp 0.25s ease-out forwards;
-    }
-    .hero-wave {
-      background-image: linear-gradient(135deg, #0a192f 0%, #0f2c59 45%, #0284c7 100%);
-    }
-  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-sky-50/70 text-slate-800 min-h-screen flex flex-col">
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-lg"></div>
 
-  <!-- Hero Header -->
-  <header class="hero-wave text-white relative overflow-hidden shadow-lg">
-    <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 w-36 h-36 rounded-full bg-cyan-300/15 blur-xl pointer-events-none"></div>
-
-    <div class="max-w-3xl mx-auto px-4 pt-6 pb-8 relative z-10">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-sky-100 text-xs font-bold tracking-wide border border-white/20">
-          <i class="fa-solid fa-water"></i> 2027 ボート部 卒業旅行
-        </span>
-        <span class="inline-flex items-center gap-1 text-xs font-medium text-sky-200">
-          <i class="fa-regular fa-calendar"></i> 3泊4日
-        </span>
-      </div>
-
-      <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-2">
-        大阪・京都 卒業旅行しおり
-      </h1>
-      <p class="text-sky-100 text-sm sm:text-base font-medium mb-5 flex items-center gap-2">
-        <i class="fa-solid fa-location-dot text-amber-300"></i>
-        2027年3月14日(土) 〜 3月17日(水)
-      </p>
-
-const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
-    const endDate = new Date('2027-03-17T20:00:00+09:00').getTime();
-
-    function renderDiff(diff) {
-      const safe = Math.max(0, diff);
-      document.getElementById('cd-days').textContent = String(Math.floor(safe / 86400000));
-      document.getElementById('cd-hours').textContent = String(Math.floor((safe % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cd-minutes').textContent = String(Math.floor((safe % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cd-seconds').textContent = String(Math.floor((safe % 60000) / 1000)).padStart(2, '0');
-    }
-
-    function updateCountdown() {
-      const now = Date.now();
-      const labelEl = document.querySelector('#countdown-status').previousElementSibling;
-      const statusEl = document.getElementById('countdown-status');
-
-      if (now < startDate) {
-        labelEl.innerHTML = '<i class="fa-regular fa-clock text-amber-300"></i> 3/14 6:25 米子駅集合まで';
-        statusEl.textContent = 'カウントダウン中';
-        renderDiff(startDate - now);
-      } else if (now < endDate) {
-        labelEl.innerHTML = '<i class="fa-solid fa-flag-checkered text-amber-300"></i> 3/17 20:00 卒業旅行終了まで';
-        statusEl.textContent = '卒業旅行中';
-        renderDiff(endDate - now);
-      } else {
-        labelEl.innerHTML = '<i class="fa-solid fa-check text-emerald-300"></i> 卒業旅行終了';
-        statusEl.textContent = 'お疲れ様でした！';
-        renderDiff(0);
-      }
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-      <!-- Quick Info -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
-          <div class="font-bold text-sky-200 mb-1 flex items-center gap-1.5">
-            <i class="fa-solid fa-users"></i> 参加メンバー（5名）
+  <!-- ヘッダー＆カウントダウン -->
+  <header class="bg-gradient-to-br from-rowing-900 via-rowing-800 to-rowing-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-sky-200 font-semibold">Yonago West High School Rowing Club</p>
+          <h1 class="text-2xl sm:text-3xl font-black mt-1">卒業旅行のしおり</h1>
+          <p class="text-sm text-sky-100 mt-1">2027年3月14日（日）〜 3月17日（水）・3泊4日（大阪・京都／5名）</p>
+          <div class="flex flex-wrap gap-2 mt-3 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">宿：Koti Sopo Universal Bay 2 by Liaison</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">保険：au損保</span>
+            <span id="sync-badge" class="px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15">
+              <i class="fa-solid fa-circle-dot mr-1"></i>ログイン待ち
+            </span>
           </div>
-          <p class="text-white leading-relaxed">石破慶治・林陽道・堀之内大都・足澤歌喜・前田慶次</p>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
-          <div class="font-bold text-sky-200 mb-1 flex items-center gap-1.5">
-            <i class="fa-solid fa-bed"></i> 宿泊施設（3連泊）
+
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15 min-w-[290px]">
+          <div class="flex items-center justify-between text-xs text-sky-100 mb-2 gap-2">
+            <span id="countdown-label"><i class="fa-regular fa-clock text-amber-300"></i> 3/14 6:25 米子駅集合まで</span>
+            <span id="countdown-status" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold shrink-0">カウントダウン中</span>
           </div>
-          <p class="text-white font-medium leading-relaxed">Koti Sopo Universal Bay 2 by Liaison</p>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-slate-950/30 rounded-xl py-2">
+              <div id="cd-days" class="text-xl font-black tabular-nums">0</div>
+              <div class="text-[10px] text-sky-200">日</div>
+            </div>
+            <div class="bg-slate-950/30 rounded-xl py-2">
+              <div id="cd-hours" class="text-xl font-black tabular-nums">00</div>
+              <div class="text-[10px] text-sky-200">時間</div>
+            </div>
+            <div class="bg-slate-950/30 rounded-xl py-2">
+              <div id="cd-minutes" class="text-xl font-black tabular-nums">00</div>
+              <div class="text-[10px] text-sky-200">分</div>
+            </div>
+            <div class="bg-slate-950/30 rounded-xl py-2">
+              <div id="cd-seconds" class="text-xl font-black tabular-nums">00</div>
+              <div class="text-[10px] text-sky-200">秒</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="mt-2.5 bg-sky-500/20 backdrop-blur-sm rounded-xl p-3 border border-sky-300/30 text-xs">
-        <div class="font-bold text-amber-200 mb-1 flex items-center gap-1.5">
-          <i class="fa-solid fa-handshake"></i> 先輩方との調整状況
-        </div>
-        <p class="text-sky-50 leading-relaxed">
-          <span class="font-bold text-white">柳田先輩：</span>BBQ参加予定 ／
-          <span class="font-bold text-white">松浦先輩・野坂先輩：</span>米子帰省の可能性あり（2月頃確定予定）
-        </p>
-      </div>
-    </div>
-
-    <div class="w-full overflow-hidden leading-none">
-      <svg class="w-full h-5 sm:h-7 text-rowing-50 fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.11,130.83,141.14,213.2,118.51,250.09,108.38,286.64,86.17,321.39,56.44Z"></path>
-      </svg>
+      <!-- タブナビゲーション -->
+      <nav class="flex flex-wrap gap-2 mt-6" aria-label="しおりメニュー">
+        <button data-tab="schedule" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-rowing-900 shadow-sm">日程・宿泊</button>
+        <button data-tab="meals" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20">食事・BBQ</button>
+        <button data-tab="budget" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20">予算・集金</button>
+        <button data-tab="roles" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20">役割分担</button>
+        <button data-tab="safety" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20">安全・保険</button>
+        <button data-tab="memos" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20">共有メモ</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Sticky Nav -->
-  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
-    <div class="max-w-3xl mx-auto px-2">
-      <div id="main-tabs" class="flex overflow-x-auto no-scrollbar gap-1 py-2">
-        <button data-tab="schedule" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-rowing-600 text-white shadow-sm">
-          <i class="fa-solid fa-route"></i> 日程
-        </button>
-        <button data-tab="memos" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50">
-          <i class="fa-solid fa-comments"></i> 共有メモ
-        </button>
-        <button data-tab="budget" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50">
-          <i class="fa-solid fa-yen-sign"></i> 予算・集金
-        </button>
-        <button data-tab="roles" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50">
-          <i class="fa-solid fa-clipboard-user"></i> 役割分担
-        </button>
-        <button data-tab="safety" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50">
-          <i class="fa-solid fa-shield-heart"></i> 安全・保険
-        </button>
-        <button data-tab="roadmap" class="main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50">
-          <i class="fa-solid fa-list-check"></i> 今後の予定
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-16">
-
-    <!-- 1. 日程 -->
-    <section id="panel-schedule" class="tab-panel active">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-route"></i></span>
-          旅のタイムライン
-        </h2>
-        <span class="text-xs font-medium text-slate-500">タップで切替</span>
-      </div>
-
-      <div class="grid grid-cols-4 gap-1.5 bg-sky-100/80 p-1.5 rounded-2xl mb-5">
-        <button data-day="day1" class="day-tab-btn py-2 px-1 rounded-xl text-center transition-all bg-white text-rowing-700 shadow-sm font-bold">
-          <div class="text-[10px] text-sky-600">DAY 1</div><div class="text-xs sm:text-sm">3/14(土)</div>
-        </button>
-        <button data-day="day2" class="day-tab-btn py-2 px-1 rounded-xl text-center transition-all text-slate-600 hover:text-rowing-700 font-medium">
-          <div class="text-[10px]">DAY 2</div><div class="text-xs sm:text-sm">3/15(月)</div>
-        </button>
-        <button data-day="day3" class="day-tab-btn py-2 px-1 rounded-xl text-center transition-all text-slate-600 hover:text-rowing-700 font-medium">
-          <div class="text-[10px]">DAY 3</div><div class="text-xs sm:text-sm">3/16(火)</div>
-        </button>
-        <button data-day="day4" class="day-tab-btn py-2 px-1 rounded-xl text-center transition-all text-slate-600 hover:text-rowing-700 font-medium">
-          <div class="text-[10px]">DAY 4</div><div class="text-xs sm:text-sm">3/17(水)</div>
-        </button>
-      </div>
-
-      <div id="sub-day1" class="sub-panel active space-y-4">
-        <div class="bg-gradient-to-r from-rowing-700 to-sky-500 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-          <div><div class="text-xs text-sky-100 font-bold">DAY 1｜2027年3月14日(土)</div><div class="text-base sm:text-lg font-black mt-0.5">米子出発 → 堺市防災学習 → 大阪</div></div>
-          <i class="fa-solid fa-bus text-2xl text-white/80"></i>
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+    <!-- 1. 日程・宿泊 -->
+    <section id="panel-schedule" class="tab-panel space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-rowing-700 bg-rowing-50 px-2.5 py-1 rounded-full">宿泊先情報</span>
+          <h2 class="text-lg font-black text-rowing-900 mt-2">Koti Sopo Universal Bay 2 by Liaison</h2>
+          <p class="text-sm text-slate-600">〒552-0007 大阪府大阪市港区弁天 5-7-24（2027年3月14日〜3月17日・3泊4日・5名）</p>
+          <p class="text-xs text-slate-500 mt-1">※チェックイン・チェックアウト時刻や鍵の受け取り方法は確定次第、共有メモへ追記。</p>
         </div>
-        <div class="relative pl-6 border-l-2 border-sky-200 space-y-4 ml-2">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="font-num font-extrabold text-sm text-rowing-700 bg-sky-50 px-2 py-0.5 rounded-lg">06:25</span><h3 class="font-bold text-slate-800 mt-1">米子駅 集合</h3><p class="text-xs text-slate-500 mt-1">※朝食は原則家で食べるか、軽食を持参してください。</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="font-num font-extrabold text-sm text-rowing-700 bg-sky-50 px-2 py-0.5 rounded-lg">06:45 - 10:45</span><h3 class="font-bold text-slate-800 mt-1">高速バス移動（米子駅 → 弁天営業所）</h3><p class="text-xs text-slate-600 mt-1">大阪弁天行き高速バス（5,400円）</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="text-xs font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-lg">昼食</span><h3 class="font-bold text-slate-800 mt-1">弁天駅周辺で昼食 ＆ コインロッカー</h3><p class="text-xs text-slate-600 mt-1">目安2,000円（自費）／コインロッカー 1,000円</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="font-num font-extrabold text-sm text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg">14:00 - 15:30</span><h3 class="font-bold text-slate-800 mt-1">堺市総合防災センター</h3><p class="text-xs text-slate-600 mt-1">往復1,660円。体験後は大阪巡りを楽しみます。</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg">夕食・宿泊</span><h3 class="font-bold text-slate-800 mt-1">みんなでカレー作り ＆ 宿泊</h3><p class="text-xs text-slate-600 mt-1">共有財（目安3,500円）／Koti Sopo Universal Bay 2 by Liaison</p></div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" data-copy="〒552-0007 大阪府大阪市港区弁天 5-7-24 Koti Sopo Universal Bay 2 by Liaison" class="copy-btn px-3.5 py-2 rounded-xl bg-sky-50 text-rowing-800 text-xs font-bold hover:bg-sky-100 border border-sky-200">
+            <i class="fa-regular fa-copy mr-1"></i>住所コピー
+          </button>
+          <a href="https://maps.google.com/?q=大阪府大阪市港区弁天5-7-24" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rowing-700 text-white text-xs font-bold hover:bg-rowing-800">
+            <i class="fa-solid fa-map-location-dot mr-1"></i>地図を開く
+          </a>
         </div>
       </div>
 
-      <div id="sub-day2" class="sub-panel space-y-4">
-        <div class="bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-          <div><div class="text-xs text-sky-100 font-bold">DAY 2｜2027年3月15日(月)</div><div class="text-base sm:text-lg font-black mt-0.5">ひらパー ＆ 舞洲BBQ（先輩合流）</div></div>
-          <i class="fa-solid fa-fire-burner text-2xl text-white/80"></i>
-        </div>
-        <div class="relative pl-6 border-l-2 border-sky-200 space-y-4 ml-2">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">朝食（自炊・共有財）→ 弁天駅 ⇒ 枚方公園駅（600円）</h3></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">ひらかたパーク</h3><p class="text-xs text-slate-600 mt-1">事前集金 5,300円／昼食目安 2,000円（自費）</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100">
-            <span class="font-num font-extrabold text-sm text-orange-700 bg-orange-50 px-2 py-0.5 rounded-lg">17:00 - 21:00</span>
-            <h3 class="font-bold text-slate-800 mt-1">BBQ《The Day BBQ Osaka》</h3>
-            <p class="text-xs text-slate-600 mt-1">大阪府大阪市此花区北港緑地2丁目3-75／1人1,500円＋先輩分調整。</p>
-            <p class="text-xs text-slate-500 mt-1">移動目安：枚方公園駅 → 京橋駅 → 西九条駅 → バス81号（舞洲方面）で約1時間30分。帰路は桜島駅 ⇒ 弁天駅（180円）。</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-rowing-800">DAY 1：3月14日（日）</h3>
+            <span class="text-xs text-slate-500">米子 → 大阪・堺</span>
           </div>
+          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
+            <li><strong>6:25</strong> 米子駅集合／<strong>6:45発</strong> 高速バス（弁天営業所 10:45着・5,400円）</li>
+            <li>昼食後、駅・施設周辺のコインロッカー利用（目安 1,000円）</li>
+            <li>堺市総合防災センター（災害学習・14:00〜15:30目安）</li>
+            <li>大阪市内を巡ったのち宿泊先へチェックイン／夕食はカレー作り</li>
+          </ul>
         </div>
-      </div>
 
-      <div id="sub-day3" class="sub-panel space-y-4">
-        <div class="bg-gradient-to-r from-indigo-600 to-rowing-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-          <div><div class="text-xs text-indigo-100 font-bold">DAY 3｜2027年3月16日(火)</div><div class="text-base sm:text-lg font-black mt-0.5">京都観光《歴史学習》</div></div>
-          <i class="fa-solid fa-torii-gate text-2xl text-white/80"></i>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-rowing-800">DAY 2：3月15日（月）</h3>
+            <span class="text-xs text-slate-500">ひらかたパーク・舞洲BBQ</span>
+          </div>
+          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
+            <li>弁天町駅 → 枚方公園駅（目安 600円）／ひらかたパーク（目安 5,300円）</li>
+            <li><strong>17:00〜21:00</strong> BBQ（The Day BBQ Osaka・OB/OG先輩方と合流予定）</li>
+            <li>舞洲アクティブバス利用後、Koti Sopo Universal Bay 2 by Liaisonへ帰宿</li>
+          </ul>
         </div>
-        <div class="relative pl-6 border-l-2 border-sky-200 space-y-4 ml-2">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">朝食（自炊）→ 弁天町駅 ⇒ 京都駅（840円）</h3></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">京都観光（自費 計4,100円＋昼食目安2,000円）</h3><p class="text-xs text-slate-600 mt-1">乗り放題パス 1,100円＋入場料 3,000円</p></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">夕食（現地決定）→ 弁天町駅へ帰着（840円）＆ 宿泊</h3></div>
-        </div>
-      </div>
 
-      <div id="sub-day4" class="sub-panel space-y-4">
-        <div class="bg-gradient-to-r from-cyan-600 to-rowing-800 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-          <div><div class="text-xs text-cyan-100 font-bold">DAY 4｜2027年3月17日(水)</div><div class="text-base sm:text-lg font-black mt-0.5">カップヌードル体験 → 帰路・解散</div></div>
-          <i class="fa-solid fa-flag-checkered text-2xl text-white/80"></i>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-rowing-800">DAY 3：3月16日（火）</h3>
+            <span class="text-xs text-slate-500">京都観光・調整枠</span>
+          </div>
+          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
+            <li>弁天町駅 → 大阪駅 → 京都駅（往復ルートは当日混雑に合わせて調整）</li>
+            <li>京都観光（地下鉄・バス乗り放題 1,100円／拝観・入場料目安 3,000円）</li>
+            <li>先輩方との合流・調整枠／夕食は5名で相談して決定</li>
+          </ul>
         </div>
-        <div class="relative pl-6 border-l-2 border-sky-200 space-y-4 ml-2">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">朝食・チェックアウト → コインロッカー（1,000円）</h3></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><h3 class="font-bold text-slate-800">カップヌードルミュージアム（500円）＆ 大阪ぶらり</h3></div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 bg-amber-50/40"><span class="font-num font-extrabold text-sm text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg">15:20 / 15:50</span><h3 class="font-bold text-slate-800 mt-1">集合 → 弁天営業所発（5,400円）→ 20:00 米子駅着</h3></div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-rowing-800">DAY 4：3月17日（水）</h3>
+            <span class="text-xs text-slate-500">大阪 → 米子帰着</span>
+          </div>
+          <ul class="text-sm space-y-2 text-slate-700 list-disc pl-5">
+            <li>カップヌードルミュージアム（体験学習・事前予約状況を確認）</li>
+            <li>大阪市内でお土産・軽食後、<strong>15:20</strong> 弁天営業所付近集合</li>
+            <li><strong>15:50</strong> 弁天営業所発 高速バス → <strong>20:00</strong> 米子駅着・解散</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 2. 共有メモ（Firebase Realtime Database 同期） -->
-    <section id="panel-memos" class="tab-panel">
-      <div class="flex items-center justify-between mb-4 gap-2">
-        <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-comments"></i></span>
-          共有メモ
-        </h2>
-        <span id="sync-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-          接続中...
-        </span>
+    <!-- 2. 食事・BBQ -->
+    <section id="panel-meals" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+        <h2 class="text-lg font-black text-rowing-900 mb-3">食事・共有財支出の目安</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-1.5">
+            <div class="font-bold text-rowing-900">朝食（3日間分）</div>
+            <p class="text-slate-700">共有財から食材・パン・飲料を購入（目安 1,500円）。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-1.5">
+            <div class="font-bold text-rowing-900">3/14 夕食：カレー作り</div>
+            <p class="text-slate-700">目安 3,500円。調理器具・調味料は宿の備品と持ち込みを確認。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div class="font-bold text-amber-900">3/15 夕食：BBQ（The Day BBQ Osaka）</div>
+            <p class="text-slate-700">持ち込み来園プラン（1人 1,500円想定）。食材費は共有財から支出（目安 11,000円）。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-1.5">
+            <div class="font-bold text-rowing-900">3/16 夕食：自由枠</div>
+            <p class="text-slate-700">目安 3,500円。体調・疲労度に合わせて当日確定。</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">※共有財は5名計 30,000円（予備費 10,000円含む）。残高管理は会計（石破慶治）と補佐（林陽道・前田慶次）で実施。</p>
       </div>
-
-      <form id="memo-form" class="bg-white rounded-2xl p-3.5 shadow-sm border border-sky-100 mb-4 flex flex-col sm:flex-row gap-2">
-        <select id="memo-author" class="bg-sky-50/60 border border-sky-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700">
-          <option value="石破慶治">石破慶治</option>
-          <option value="林陽道">林陽道</option>
-          <option value="堀之内大都">堀之内大都</option>
-          <option value="足澤歌喜">足澤歌喜</option>
-          <option value="前田慶次">前田慶次</option>
-        </select>
-        <input id="memo-input" type="text" placeholder="集合時間・買い出し・連絡メモを入力..." class="flex-1 bg-sky-50/60 border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rowing-500">
-        <button type="submit" class="bg-rowing-600 hover:bg-rowing-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors">
-          送信
-        </button>
-      </form>
-
-      <div id="memo-list" class="space-y-2.5"></div>
-      <p id="memo-notice" class="text-[11px] text-slate-400 text-center mt-4">
-        Firebase Realtime Database（sotugyouryokou-5a018）と同期中
-      </p>
     </section>
 
     <!-- 3. 予算・集金 -->
-    <section id="panel-budget" class="tab-panel">
-      <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2 mb-4">
-        <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-yen-sign"></i></span>
-        予算・集金・共有財
-      </h2>
-      <div class="hero-wave text-white rounded-2xl p-5 shadow-md mb-4">
-        <div class="text-xs text-sky-200 font-bold mb-1">1人あたり合計予算目安（お土産代除く）</div>
-        <div class="font-num text-3xl sm:text-4xl font-black">49,640 <span class="text-base font-bold text-sky-100">円 以上</span></div>
-        <div class="grid grid-cols-2 gap-3 mt-4">
-          <div class="bg-white/15 rounded-xl p-3 border border-white/20">
-            <div class="text-[11px] text-amber-200 font-bold">事前集金</div>
-            <div class="font-num text-xl font-extrabold mt-0.5">29,400円</div>
+    <section id="panel-budget" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+        <h2 class="text-lg font-black text-rowing-900 mb-3">概算予算（1人あたり）</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+            <div class="text-xs text-slate-500">移動費</div>
+            <div class="text-base font-black text-rowing-900">18,040円</div>
           </div>
-          <div class="bg-white/15 rounded-xl p-3 border border-white/20">
-            <div class="text-[11px] text-cyan-200 font-bold">当日持参</div>
-            <div class="font-num text-xl font-extrabold mt-0.5">20,240円〜</div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+            <div class="text-xs text-slate-500">宿泊費（100円単位切り上げ）</div>
+            <div class="text-base font-black text-rowing-900">7,300円</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+            <div class="text-xs text-slate-500">入場費</div>
+            <div class="text-base font-black text-rowing-900">8,800円</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+            <div class="text-xs text-slate-500">食費（共有財抜き）</div>
+            <div class="text-base font-black text-rowing-900">9,500円</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+            <div class="text-xs text-slate-500">共有財（5名計 30,000円）</div>
+            <div class="text-base font-black text-rowing-900">6,000円</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs text-amber-800">合計目安</div>
+            <div class="text-base font-black text-amber-950">49,640円以上</div>
+            <div class="text-[11px] text-amber-800 mt-0.5">事前集金 29,400円 / 当日持参 20,240円以上</div>
           </div>
         </div>
       </div>
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100 text-xs sm:text-sm space-y-2 text-slate-700">
-        <p><strong>共有財：</strong>1人 6,000円 × 5人 ＝ 30,000円（残金は均等返金）</p>
-        <p><strong>宿泊費：</strong>7,300円（封筒現金集金 → セブン銀行一括入金／監査：石破・林・前田）</p>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-black text-rowing-900">事前集金チェック（端末保存）</h3>
+          <span id="collect-summary" class="text-xs font-bold text-rowing-700 bg-rowing-50 px-3 py-1 rounded-full">完了：0 / 5名</span>
+        </div>
+        <div id="collect-list" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm"></div>
       </div>
     </section>
 
-<!-- 4. 役割分担 -->
-    <section id="panel-roles" class="tab-panel">
+    <!-- 4. 役割分担 -->
+    <section id="panel-roles" class="tab-panel hidden">
       <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2 mb-4">
         <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-clipboard-user"></i></span>
         役割分担（全11役）
       </h2>
-      <div class="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-rowing-800 text-white">
@@ -348,193 +259,333 @@ const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
         ※当日行程管理・食事・清掃は堀之内大都・前田慶次の合格が決定するまでは林陽道が代理で担当。安全管理および健康管理は足澤歌喜の合格が決定するまでは石破慶治が代理で担当。担当は合格状況で変更する可能性あり。
       </p>
     </section>
+
     <!-- 5. 安全・保険 -->
-    <section id="panel-safety" class="tab-panel">
-      <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2 mb-4">
-        <span class="w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-shield-heart"></i></span>
-        安全管理・保険ルール
-      </h2>
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><strong>国内旅行保険：</strong>au損保（ゴールドプラン / 612円）</div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><strong>受診・緊急：</strong>特定機能病院・200床以上の地域医療支援病院以外を受診。緊急時は119番。</div>
-        <div class="bg-rose-50 rounded-2xl p-4 shadow-sm border border-rose-200 text-rose-900"><strong>事故発生時：</strong>警察・消防へ通報し、旅行日程は中止。</div>
+    <section id="panel-safety" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-black text-rowing-900">安全管理・保険・災害対応</h2>
+          <button type="button" data-copy="緊急通報：119 / 保険：au損保 / 受診注意：特定機能病院・200床以上の地域医療支援病院は避ける" class="copy-btn px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 border border-rose-200">
+            <i class="fa-regular fa-copy mr-1"></i>緊急メモをコピー
+          </button>
+        </div>
+        <ul class="text-sm space-y-2.5 text-slate-700 list-disc pl-5">
+          <li><strong>保険</strong>：au損保（加入済みの場合を除く）。</li>
+          <li><strong>健康管理</strong>：体温計・絆創膏を持参。緊急時は <strong>119番</strong>。受診時は特定機能病院や200床以上の地域医療支援病院を避ける。</li>
+          <li><strong>事故</strong>：警察・消防へ通報し、事前作成の緊急連絡先・医療情報および両親の連絡先を共有。事故発生時は日程中止。</li>
+          <li><strong>被災</strong>：鳥取県または現在地で災害発生時は日程を一時中止し安否確認。鳥取県の場合は確認後に再開、旅行先被災時は情報収集のうえ行動計画を再作成。</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 6. 今後の予定 -->
-    <section id="panel-roadmap" class="tab-panel">
-      <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2 mb-4">
-        <span class="w-8 h-8 rounded-xl bg-rowing-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-list-check"></i></span>
-        出発までのスケジュール
-      </h2>
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200"><strong>2026年12月18日：</strong>宿泊費（7,300円）集金締め切り・セブン銀行入金</div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><strong>2027年2月頃：</strong>高速バス予約（1ヶ月前開始）・先輩方の参加確定確認</div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100"><strong>随時：</strong>柳田先輩らとのBBQ詳細調整</div>
+    <!-- 6. 共有メモ（Googleログイン対応） -->
+    <section id="panel-memos" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-rowing-900">共有メモ</h2>
+            <p id="auth-status" class="text-xs text-slate-500">認証状態を確認中...</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="google-login-btn" type="button" class="px-4 py-2 rounded-xl bg-rowing-700 text-white text-sm font-bold hover:bg-rowing-800">
+              <i class="fa-brands fa-google mr-1"></i> Googleでログイン
+            </button>
+            <button id="google-logout-btn" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-300">
+              ログアウト
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+          LINEやInstagramなどのアプリ内ブラウザではログインが弾かれることがあります。ChromeやSafariなどの標準ブラウザで開いてください。
+        </p>
+
+        <form id="memo-form" class="flex flex-col sm:flex-row gap-2">
+          <input id="memo-input" type="text" placeholder="連絡事項やメモを入力（例：集合場所・持ち物・買出し残高など）" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rowing-600" disabled />
+          <button type="submit" id="memo-submit" class="px-5 py-2.5 rounded-xl bg-rowing-600 text-white text-sm font-bold hover:bg-rowing-700 disabled:opacity-50" disabled>
+            投稿
+          </button>
+        </form>
+
+        <ul id="memo-list" class="divide-y divide-slate-100 text-sm"></ul>
       </div>
     </section>
-
   </main>
 
-  <footer class="bg-rowing-900 text-sky-200/80 text-center py-5 px-4 text-xs mt-auto">
-    <p class="font-bold text-white mb-0.5">2027年 ボート部 卒業旅行</p>
-    <p>大阪・京都 3泊4日 共有しおり</p>
+  <footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-400">
+    米子西高校ボート部 卒業旅行のしおり（2027年3月）・GitHub Pages / Firebase Realtime Database
   </footer>
 
   <script>
-    // Countdown
-    const targetDate = new Date('2027-03-14T06:25:00+09:00').getTime();
-    function updateCountdown() {
-      const diff = targetDate - Date.now();
-      if (diff <= 0) {
-        ['cd-days','cd-hours','cd-minutes','cd-seconds'].forEach((id, i) => {
-          document.getElementById(id).textContent = i === 0 ? '0' : '00';
-        });
-        document.getElementById('countdown-status').textContent = '出発しました！';
-        return;
-      }
-      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000));
-      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cd-minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cd-seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    // トースト表示
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
 
-    // Tabs
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+    // コピー機能
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('クリップボードにコピーしました');
+        } catch {
+          showToast('コピーできませんでした');
+        }
+      });
+    });
+
+    // タブ切替
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
-        document.querySelectorAll('.main-tab-btn').forEach(b => {
-          b.className = 'main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-sky-50';
+        tabBtns.forEach((b) => {
+          b.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20';
         });
-        btn.className = 'main-tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-rowing-600 text-white shadow-sm';
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+        btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-rowing-900 shadow-sm';
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+        });
       });
     });
 
-    document.querySelectorAll('.day-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.day;
-        document.querySelectorAll('.day-tab-btn').forEach(b => {
-          b.className = 'day-tab-btn py-2 px-1 rounded-xl text-center transition-all text-slate-600 hover:text-rowing-700 font-medium';
-          b.firstElementChild.classList.remove('text-sky-600');
+    // 事前集金チェック（localStorage）
+    const members = ['石破慶治', '林陽道', '堀之内大都', '足澤歌喜', '前田慶次'];
+    const storageKey = 'sotugyouryokou_collect_2027';
+    const collectList = document.getElementById('collect-list');
+    const collectSummary = document.getElementById('collect-summary');
+    let paidState = {};
+    try {
+      paidState = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch {
+      paidState = {};
+    }
+
+    function renderCollect() {
+      if (!collectList) return;
+      collectList.innerHTML = '';
+      let paidCount = 0;
+      members.forEach((name) => {
+        const checked = Boolean(paidState[name]);
+        if (checked) paidCount += 1;
+        const label = document.createElement('label');
+        label.className = `flex items-center gap-2 p-3 rounded-xl border cursor-pointer select-none ${
+          checked ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'
+        }`;
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = checked;
+        input.className = 'rounded accent-rowing-700';
+        input.addEventListener('change', () => {
+          paidState[name] = input.checked;
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(paidState));
+          } catch {}
+          renderCollect();
         });
-        btn.className = 'day-tab-btn py-2 px-1 rounded-xl text-center transition-all bg-white text-rowing-700 shadow-sm font-bold';
-        btn.firstElementChild.classList.add('text-sky-600');
-        document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === `sub-${target}`));
+        const span = document.createElement('span');
+        span.className = 'font-bold text-xs sm:text-sm';
+        span.textContent = name;
+        label.append(input, span);
+        collectList.append(label);
       });
-    });
+      if (collectSummary) collectSummary.textContent = `完了：${paidCount} / ${members.length}名`;
+    }
+    renderCollect();
+
+    // カウントダウン（出発前 → 旅行中 → 終了後）
+    const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
+    const endDate = new Date('2027-03-17T20:00:00+09:00').getTime();
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function renderDiff(diff) {
+      const safe = Math.max(0, diff);
+      setText('cd-days', String(Math.floor(safe / 86400000)));
+      setText('cd-hours', String(Math.floor((safe % 86400000) / 3600000)).padStart(2, '0'));
+      setText('cd-minutes', String(Math.floor((safe % 3600000) / 60000)).padStart(2, '0'));
+      setText('cd-seconds', String(Math.floor((safe % 60000) / 1000)).padStart(2, '0'));
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const statusEl = document.getElementById('countdown-status');
+      const labelEl =
+        document.getElementById('countdown-label') ||
+        (statusEl ? statusEl.previousElementSibling : null);
+
+      if (now < startDate) {
+        if (labelEl) labelEl.innerHTML = '<i class="fa-regular fa-clock text-amber-300"></i> 3/14 6:25 米子駅集合まで';
+        if (statusEl) statusEl.textContent = 'カウントダウン中';
+        renderDiff(startDate - now);
+      } else if (now < endDate) {
+        if (labelEl) labelEl.innerHTML = '<i class="fa-solid fa-flag-checkered text-amber-300"></i> 3/17 20:00 卒業旅行終了まで';
+        if (statusEl) statusEl.textContent = '卒業旅行中';
+        renderDiff(endDate - now);
+      } else {
+        if (labelEl) labelEl.innerHTML = '<i class="fa-solid fa-check text-emerald-300"></i> 卒業旅行終了';
+        if (statusEl) statusEl.textContent = 'お疲れ様でした！';
+        renderDiff(0);
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getDatabase, ref, push, remove, onValue, query, orderByChild } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCOr-BkLz9KV75Q3-MrAXP0_YUyn0upiQU",
+      apiKey: "YOUR_API_KEY",
       authDomain: "sotugyouryokou-5a018.firebaseapp.com",
       databaseURL: "https://sotugyouryokou-5a018-default-rtdb.firebaseio.com",
       projectId: "sotugyouryokou-5a018",
-      storageBucket: "sotugyouryokou-5a018.firebasestorage.app",
-      messagingSenderId: "444542737653",
-      appId: "1:444542737653:web:4379a203ba36e4173f79bc",
-      measurementId: "G-E205KL51F0"
+      storageBucket: "sotugyouryokou-5a018.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    const provider = new GoogleAuthProvider();
 
-    const badge = document.getElementById('sync-badge');
-    const notice = document.getElementById('memo-notice');
-    const listEl = document.getElementById('memo-list');
-    const formEl = document.getElementById('memo-form');
-    const authorEl = document.getElementById('memo-author');
-    const inputEl = document.getElementById('memo-input');
+    const loginBtn = document.getElementById("google-login-btn");
+    const logoutBtn = document.getElementById("google-logout-btn");
+    const authStatusEl = document.getElementById("auth-status");
+    const syncBadge = document.getElementById("sync-badge");
+    const memoForm = document.getElementById("memo-form");
+    const memoInput = document.getElementById("memo-input");
+    const memoSubmit = document.getElementById("memo-submit");
+    const memoList = document.getElementById("memo-list");
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
+    let unsubscribeMemos = null;
+    let currentUser = null;
 
-    function setBadge(text, cls) {
-      badge.textContent = text;
-      badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${cls}`;
-    }
-
-    function renderList(items) {
-      if (!items.length) {
-        listEl.innerHTML = '<div class="bg-white rounded-2xl p-4 text-xs text-slate-400 border border-sky-100">まだ共有メモはありません。</div>';
-        return;
+    loginBtn?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error(err);
+        alert("Googleログインに失敗しました。ChromeやSafariなどの標準ブラウザで開いているか確認してください。");
       }
-      listEl.innerHTML = items.map(m => `
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-sky-100 flex items-start justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold text-rowing-700">${escapeHtml(m.author || 'メンバー')}</div>
-            <div class="text-sm text-slate-800 mt-0.5 whitespace-pre-wrap">${escapeHtml(m.text || '')}</div>
-          </div>
-          <button data-id="${escapeHtml(m.id)}" class="memo-del text-slate-300 hover:text-rose-500 text-xs p-1" title="削除">
-            <i class="fa-regular fa-trash-can"></i>
-          </button>
-        </div>
-      `).join('');
+    });
 
-      listEl.querySelectorAll('.memo-del').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          try {
-            await remove(ref(db, `memos/${btn.dataset.id}`));
-          } catch (err) {
-            notice.textContent = `削除に失敗しました: ${err.message}`;
-          }
-        });
-      });
-    }
-
-    const memosQuery = query(ref(db, 'memos'), orderByChild('createdAt'));
-    onValue(memosQuery, (snap) => {
-      const val = snap.val() || {};
-      const items = Object.entries(val)
-        .map(([id, data]) => ({ id, ...data }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      renderList(items);
-    }, (err) => {
-      setBadge('読み込みエラー', 'bg-rose-100 text-rose-700');
-      notice.textContent = `ルールまたは接続を確認してください: ${err.message}`;
+    logoutBtn?.addEventListener("click", async () => {
+      await signOut(auth);
     });
 
     onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (unsubscribeMemos) {
+        unsubscribeMemos();
+        unsubscribeMemos = null;
+      }
+
       if (user) {
-        setBadge('リアルタイム同期中', 'bg-emerald-100 text-emerald-700');
-        notice.textContent = 'Chromeとスマホでリアルタイム同期されます。';
+        authStatusEl.textContent = `ログイン中：${user.displayName || user.email}（リアルタイム同期中）`;
+        if (syncBadge) {
+          syncBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-300/30";
+          syncBadge.innerHTML = '<i class="fa-solid fa-circle-dot mr-1"></i>リアルタイム同期中';
+        }
+        loginBtn?.classList.add("hidden");
+        logoutBtn?.classList.remove("hidden");
+        memoInput.disabled = false;
+        memoSubmit.disabled = false;
+        startMemoSync();
       } else {
-        setBadge('匿名認証待ち', 'bg-amber-100 text-amber-800');
+        authStatusEl.textContent = "共有メモを利用するにはGoogleログインが必要です";
+        if (syncBadge) {
+          syncBadge.className = "px-2.5 py-1 rounded-full bg-slate-900/40 text-sky-200 border border-white/15";
+          syncBadge.innerHTML = '<i class="fa-solid fa-circle-dot mr-1"></i>ログイン待ち';
+        }
+        loginBtn?.classList.remove("hidden");
+        logoutBtn?.classList.add("hidden");
+        memoInput.disabled = true;
+        memoSubmit.disabled = true;
+        memoList.innerHTML = '<li class="py-3 text-slate-400">ログインすると共有メモが表示されます。</li>';
       }
     });
 
-    signInAnonymously(auth).catch((err) => {
-      setBadge('認証エラー', 'bg-rose-100 text-rose-700');
-      notice.textContent = 'Authentication で「匿名」を有効にしてください。';
-      console.error(err);
-    });
-
-    formEl.addEventListener('submit', async (e) => {
+    memoForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = inputEl.value.trim();
+      if (!currentUser) return;
+      const text = memoInput.value.trim();
       if (!text) return;
-      try {
-        await push(ref(db, 'memos'), {
-          author: authorEl.value,
-          text,
-          createdAt: Date.now()
-        });
-        inputEl.value = '';
-      } catch (err) {
-        notice.textContent = `送信に失敗しました: ${err.message}`;
-      }
+
+      await push(ref(db, "memos"), {
+        text,
+        author: currentUser.displayName || currentUser.email,
+        uid: currentUser.uid,
+        createdAt: Date.now()
+      });
+      memoInput.value = "";
     });
+
+    function startMemoSync() {
+      const memosRef = ref(db, "memos");
+      unsubscribeMemos = onValue(memosRef, (snapshot) => {
+        const data = snapshot.val() || {};
+        const entries = Object.entries(data).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+        memoList.innerHTML = "";
+        if (entries.length === 0) {
+          memoList.innerHTML = '<li class="py-3 text-slate-400">まだメモはありません。</li>';
+          return;
+        }
+
+        for (const [key, item] of entries) {
+          const li = document.createElement("li");
+          li.className = "py-3 flex items-start justify-between gap-3";
+
+          const left = document.createElement("div");
+          const meta = document.createElement("div");
+          meta.className = "text-xs text-slate-400";
+          const timeStr = item.createdAt ? new Date(item.createdAt).toLocaleString("ja-JP") : "";
+          meta.textContent = `${item.author || "メンバー"} ・ ${timeStr}`;
+
+          const body = document.createElement("div");
+          body.className = "text-slate-800 mt-0.5 break-words";
+          body.textContent = item.text || "";
+
+          left.append(meta, body);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-xs text-rose-600 hover:underline shrink-0";
+          delBtn.textContent = "削除";
+          delBtn.addEventListener("click", () => remove(ref(db, `memos/${key}`)));
+
+          li.append(left, delBtn);
+          memoList.append(li);
+        }
+      });
+    }
   </script>
 </body>
 </html>
