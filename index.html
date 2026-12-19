@@ -80,36 +80,38 @@
         2027年3月14日(土) 〜 3月17日(水)
       </p>
 
-      <!-- Countdown -->
-      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 mb-5 shadow-inner">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-sky-200 flex items-center gap-1.5">
-            <i class="fa-regular fa-clock text-amber-300"></i> 3/14 6:25 米子駅集合まで
-          </span>
-          <span id="countdown-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">
-            カウントダウン中
-          </span>
-        </div>
-        <div class="grid grid-cols-4 gap-2 text-center font-num">
-          <div class="bg-rowing-900/50 rounded-xl py-2.5 px-1 border border-white/10">
-            <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">--</div>
-            <div class="text-[10px] text-sky-200 mt-1 font-sans">日</div>
-          </div>
-          <div class="bg-rowing-900/50 rounded-xl py-2.5 px-1 border border-white/10">
-            <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">--</div>
-            <div class="text-[10px] text-sky-200 mt-1 font-sans">時間</div>
-          </div>
-          <div class="bg-rowing-900/50 rounded-xl py-2.5 px-1 border border-white/10">
-            <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">--</div>
-            <div class="text-[10px] text-sky-200 mt-1 font-sans">分</div>
-          </div>
-          <div class="bg-rowing-900/50 rounded-xl py-2.5 px-1 border border-white/10">
-            <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-amber-300 leading-none">--</div>
-            <div class="text-[10px] text-sky-200 mt-1 font-sans">秒</div>
-          </div>
-        </div>
-      </div>
+const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
+    const endDate = new Date('2027-03-17T20:00:00+09:00').getTime();
 
+    function renderDiff(diff) {
+      const safe = Math.max(0, diff);
+      document.getElementById('cd-days').textContent = String(Math.floor(safe / 86400000));
+      document.getElementById('cd-hours').textContent = String(Math.floor((safe % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((safe % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((safe % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const labelEl = document.querySelector('#countdown-status').previousElementSibling;
+      const statusEl = document.getElementById('countdown-status');
+
+      if (now < startDate) {
+        labelEl.innerHTML = '<i class="fa-regular fa-clock text-amber-300"></i> 3/14 6:25 米子駅集合まで';
+        statusEl.textContent = 'カウントダウン中';
+        renderDiff(startDate - now);
+      } else if (now < endDate) {
+        labelEl.innerHTML = '<i class="fa-solid fa-flag-checkered text-amber-300"></i> 3/17 20:00 卒業旅行終了まで';
+        statusEl.textContent = '卒業旅行中';
+        renderDiff(endDate - now);
+      } else {
+        labelEl.innerHTML = '<i class="fa-solid fa-check text-emerald-300"></i> 卒業旅行終了';
+        statusEl.textContent = 'お疲れ様でした！';
+        renderDiff(0);
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
       <!-- Quick Info -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
