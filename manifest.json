@@ -1,0 +1,16 @@
+{
+  "name": "大阪・京都 卒業旅行しおり",
+  "short_name": "卒業旅行しおり",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07223a",
+  "theme_color": "#07223a",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
