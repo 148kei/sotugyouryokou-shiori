@@ -171,7 +171,7 @@
           <div class="text-xs font-bold text-[#0c5ea8] flex items-center gap-1.5">
             <i class="fa-regular fa-bell text-amber-500"></i> 次の予定（3件）まで
           </div>
-          <span class="text-[10px] text-slate-400">1時間未満はセンチ秒表示</span>
+          <span class="text-[10px] text-slate-400">1秒ごとに更新</span>
         </div>
         <div id="next-events-3" class="grid sm:grid-cols-3 gap-2.5"></div>
       </div>
@@ -480,42 +480,56 @@
       .sort((a, b) => a.ms - b.ms);
 
     let currentDay = 1;
+    let lastUpcomingSignature = '';
 
-    function formatRemaining(ms, perfNow) {
+    function formatRemaining(ms) {
       if (ms <= 0) return '終了';
       const totalSec = Math.floor(ms / 1000);
       const days = Math.floor(totalSec / 86400);
       const hours = Math.floor((totalSec % 86400) / 3600);
       const minutes = Math.floor((totalSec % 3600) / 60);
       const seconds = totalSec % 60;
-      const cs = String(Math.floor((perfNow % 1000) / 10)).padStart(2, '0');
-      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分`;
-      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒`;
-      return `あと${minutes}分${String(seconds).padStart(2, '0')}.${cs}秒`;
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      if (days > 0) return `あと${days}日 ${hh}:${mm}:${ss}`;
+      return `あと${hh}:${mm}:${ss}`;
     }
 
-    function updateNextEvents3(now, perfNow) {
+    function updateNextEvents3(now) {
       const container = document.getElementById('next-events-3');
       if (!container) return;
 
       const upcoming = allEvents.filter((ev) => ev.ms > now).slice(0, 3);
       if (upcoming.length === 0) {
-        container.innerHTML = '<div class="sm:col-span-3 text-sm font-bold text-slate-600">全行程終了（お疲れ様でした！）</div>';
+        if (lastUpcomingSignature !== 'done') {
+          lastUpcomingSignature = 'done';
+          container.innerHTML = '<div class="sm:col-span-3 text-sm font-bold text-slate-600">全行程終了（お疲れ様でした！）</div>';
+        }
         return;
       }
 
-      container.innerHTML = upcoming.map((ev, idx) => `
-        <div class="rounded-xl bg-sky-50/90 border border-sky-200 p-3 flex flex-col justify-between gap-1.5 min-w-0">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0c5ea8] text-white">#${idx + 1} DAY${ev.day} ${ev.time}</span>
+      const signature = upcoming.map((ev) => `${ev.day}-${ev.time}-${ev.title}`).join('|');
+      if (signature !== lastUpcomingSignature) {
+        lastUpcomingSignature = signature;
+        container.innerHTML = upcoming.map((ev, idx) => `
+          <div class="rounded-xl bg-sky-50/90 border border-sky-200 p-3 flex flex-col justify-between gap-1.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0c5ea8] text-white">#${idx + 1} DAY${ev.day} ${ev.time}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black text-slate-800 truncate">${ev.title}</div>
+            <div data-next-ms="${ev.ms}" class="text-[11px] font-bold text-rowing-900 tabular-nums whitespace-nowrap"></div>
           </div>
-          <div class="text-xs sm:text-sm font-black text-slate-800 truncate">${ev.title}</div>
-          <div class="text-[11px] font-bold text-rowing-900 tabular-nums whitespace-nowrap">${formatRemaining(ev.ms - now, perfNow)}</div>
-        </div>
-      `).join('');
+        `).join('');
+      }
+
+      container.querySelectorAll('[data-next-ms]').forEach((el) => {
+        const ms = Number(el.dataset.nextMs);
+        el.textContent = formatRemaining(ms - now);
+      });
     }
 
-    function updateCardCountdowns(now, perfNow) {
+    function updateCardCountdowns(now) {
       document.querySelectorAll('[data-event-ms]').forEach((el) => {
         const ms = Number(el.dataset.eventMs);
         const diff = ms - now;
@@ -523,7 +537,7 @@
           el.textContent = '終了';
           el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
         } else {
-          el.textContent = formatRemaining(diff, perfNow);
+          el.textContent = formatRemaining(diff);
           el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums whitespace-nowrap';
         }
       });
@@ -572,7 +586,7 @@
         if (bottom) bottom.className = isActive ? 'text-xs sm:text-sm font-black text-rowing-900' : 'text-xs sm:text-sm font-bold text-slate-700';
       });
 
-      updateCardCountdowns(Date.now(), performance.now());
+      updateCardCountdowns(Date.now());
     }
 
     document.querySelectorAll('.day-btn').forEach((btn) => {
@@ -728,9 +742,8 @@
       setText('cd-seconds', String(Math.floor((safe % 60000) / 1000)).padStart(2, '0'));
     }
 
-    function tickCountdown() {
+    function updateCountdown() {
       const now = Date.now();
-      const perfNow = performance.now();
       const statusEl = document.getElementById('countdown-status');
       const labelEl = document.getElementById('countdown-label');
 
@@ -748,12 +761,12 @@
         renderDiff(0);
       }
 
-      updateNextEvents3(now, perfNow);
-      updateCardCountdowns(now, perfNow);
-      requestAnimationFrame(tickCountdown);
+      updateNextEvents3(now);
+      updateCardCountdowns(now);
     }
 
-    requestAnimationFrame(tickCountdown);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 
   <script type="module">
