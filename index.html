@@ -153,7 +153,7 @@
   </nav>
 
   <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- 1. 日程（DAY切替＋次の予定カウントダウン＋縦タイムライン） -->
+    <!-- 1. 日程（DAY切替＋次の予定3件カウントダウン＋縦タイムライン） -->
     <section id="panel-schedule" class="tab-panel space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2.5">
@@ -165,17 +165,15 @@
         <span class="text-xs font-bold text-slate-500">タップで切替</span>
       </div>
 
-      <!-- 次の予定リアルタイムカウントダウン -->
-      <div id="next-event-box" class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0">
+      <!-- 次の予定3件リアルタイムカウントダウン（アト秒演出付き） -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-bold text-[#0c5ea8] flex items-center gap-1.5">
-            <i class="fa-regular fa-bell text-amber-500"></i> 次の予定まで
+            <i class="fa-regular fa-bell text-amber-500"></i> 次の予定（3件）まで
           </div>
-          <div id="next-event-title" class="text-sm sm:text-base font-black text-slate-800 mt-0.5 truncate">確認中...</div>
+          <span class="text-[10px] text-slate-400">※アト秒は表示用の疑似演出</span>
         </div>
-        <div id="next-event-countdown" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-rowing-900 font-black tabular-nums text-sm sm:text-base shrink-0">
-          --:--:--
-        </div>
+        <div id="next-events-3" class="grid sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- DAY 1〜4 切替タブ -->
@@ -483,36 +481,47 @@
 
     let currentDay = 1;
 
-    function formatRemaining(ms) {
+    function getAttoDigits(perfNow) {
+      const frac = (perfNow % 1000) / 1000;
+      const seed = Math.floor((frac * 1e15 + perfNow * 7919) % 1e15);
+      return String(Math.abs(seed)).padStart(15, '0');
+    }
+
+    function formatRemaining(ms, perfNow) {
       if (ms <= 0) return '終了';
       const totalSec = Math.floor(ms / 1000);
       const days = Math.floor(totalSec / 86400);
       const hours = Math.floor((totalSec % 86400) / 3600);
       const minutes = Math.floor((totalSec % 3600) / 60);
       const seconds = totalSec % 60;
-      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分`;
-      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒`;
-      return `あと${minutes}分${String(seconds).padStart(2, '0')}秒`;
+      const atto = getAttoDigits(perfNow);
+      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分 .${atto}as`;
+      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒 .${atto}as`;
+      return `あと${minutes}分${String(seconds).padStart(2, '0')}秒 .${atto}as`;
     }
 
-    function updateNextEventBanner() {
-      const titleEl = document.getElementById('next-event-title');
-      const cdEl = document.getElementById('next-event-countdown');
-      if (!titleEl || !cdEl) return;
+    function updateNextEvents3(now, perfNow) {
+      const container = document.getElementById('next-events-3');
+      if (!container) return;
 
-      const now = Date.now();
-      const next = allEvents.find((ev) => ev.ms > now);
-      if (!next) {
-        titleEl.textContent = '全行程終了（お疲れ様でした！）';
-        cdEl.textContent = '完了';
+      const upcoming = allEvents.filter((ev) => ev.ms > now).slice(0, 3);
+      if (upcoming.length === 0) {
+        container.innerHTML = '<div class="sm:col-span-3 text-sm font-bold text-slate-600">全行程終了（お疲れ様でした！）</div>';
         return;
       }
-      titleEl.textContent = `DAY${next.day} ${next.time} ｜ ${next.title}`;
-      cdEl.textContent = formatRemaining(next.ms - now);
+
+      container.innerHTML = upcoming.map((ev, idx) => `
+        <div class="rounded-xl bg-sky-50/90 border border-sky-200 p-3 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0c5ea8] text-white">#${idx + 1} DAY${ev.day} ${ev.time}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-black text-slate-800 truncate">${ev.title}</div>
+          <div class="text-[11px] font-bold text-rowing-900 tabular-nums break-all">${formatRemaining(ev.ms - now, perfNow)}</div>
+        </div>
+      `).join('');
     }
 
-    function updateCardCountdowns() {
-      const now = Date.now();
+    function updateCardCountdowns(now, perfNow) {
       document.querySelectorAll('[data-event-ms]').forEach((el) => {
         const ms = Number(el.dataset.eventMs);
         const diff = ms - now;
@@ -520,7 +529,7 @@
           el.textContent = '終了';
           el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
         } else {
-          el.textContent = formatRemaining(diff);
+          el.textContent = formatRemaining(diff, perfNow);
           el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
         }
       });
@@ -569,7 +578,7 @@
         if (bottom) bottom.className = isActive ? 'text-xs sm:text-sm font-black text-rowing-900' : 'text-xs sm:text-sm font-bold text-slate-700';
       });
 
-      updateCardCountdowns();
+      updateCardCountdowns(Date.now(), performance.now());
     }
 
     document.querySelectorAll('.day-btn').forEach((btn) => {
@@ -708,7 +717,7 @@
 
     renderCollect();
 
-    // カウントダウン（全体＋次の予定＋各カード）
+    // カウントダウン（全体＋次の予定3件＋各カード）
     const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
     const endDate = new Date('2027-03-17T20:00:00+09:00').getTime();
 
@@ -725,8 +734,9 @@
       setText('cd-seconds', String(Math.floor((safe % 60000) / 1000)).padStart(2, '0'));
     }
 
-    function updateCountdown() {
+    function tickCountdown() {
       const now = Date.now();
+      const perfNow = performance.now();
       const statusEl = document.getElementById('countdown-status');
       const labelEl = document.getElementById('countdown-label');
 
@@ -744,12 +754,12 @@
         renderDiff(0);
       }
 
-      updateNextEventBanner();
-      updateCardCountdowns();
+      updateNextEvents3(now, perfNow);
+      updateCardCountdowns(now, perfNow);
+      requestAnimationFrame(tickCountdown);
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    requestAnimationFrame(tickCountdown);
   </script>
 
   <script type="module">
