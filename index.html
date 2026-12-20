@@ -165,13 +165,13 @@
         <span class="text-xs font-bold text-slate-500">タップで切替</span>
       </div>
 
-      <!-- 次の予定3件リアルタイムカウントダウン（アト秒演出付き） -->
+      <!-- 次の予定3件リアルタイムカウントダウン -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-bold text-[#0c5ea8] flex items-center gap-1.5">
             <i class="fa-regular fa-bell text-amber-500"></i> 次の予定（3件）まで
           </div>
-          <span class="text-[10px] text-slate-400">※アト秒は表示用の疑似演出</span>
+          <span class="text-[10px] text-slate-400">1時間未満はセンチ秒表示</span>
         </div>
         <div id="next-events-3" class="grid sm:grid-cols-3 gap-2.5"></div>
       </div>
@@ -481,12 +481,6 @@
 
     let currentDay = 1;
 
-    function getAttoDigits(perfNow) {
-      const frac = (perfNow % 1000) / 1000;
-      const seed = Math.floor((frac * 1e15 + perfNow * 7919) % 1e15);
-      return String(Math.abs(seed)).padStart(15, '0');
-    }
-
     function formatRemaining(ms, perfNow) {
       if (ms <= 0) return '終了';
       const totalSec = Math.floor(ms / 1000);
@@ -494,10 +488,10 @@
       const hours = Math.floor((totalSec % 86400) / 3600);
       const minutes = Math.floor((totalSec % 3600) / 60);
       const seconds = totalSec % 60;
-      const atto = getAttoDigits(perfNow);
-      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分 .${atto}as`;
-      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒 .${atto}as`;
-      return `あと${minutes}分${String(seconds).padStart(2, '0')}秒 .${atto}as`;
+      const cs = String(Math.floor((perfNow % 1000) / 10)).padStart(2, '0');
+      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分`;
+      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒`;
+      return `あと${minutes}分${String(seconds).padStart(2, '0')}.${cs}秒`;
     }
 
     function updateNextEvents3(now, perfNow) {
@@ -511,12 +505,12 @@
       }
 
       container.innerHTML = upcoming.map((ev, idx) => `
-        <div class="rounded-xl bg-sky-50/90 border border-sky-200 p-3 flex flex-col justify-between gap-1.5">
+        <div class="rounded-xl bg-sky-50/90 border border-sky-200 p-3 flex flex-col justify-between gap-1.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0c5ea8] text-white">#${idx + 1} DAY${ev.day} ${ev.time}</span>
           </div>
           <div class="text-xs sm:text-sm font-black text-slate-800 truncate">${ev.title}</div>
-          <div class="text-[11px] font-bold text-rowing-900 tabular-nums break-all">${formatRemaining(ev.ms - now, perfNow)}</div>
+          <div class="text-[11px] font-bold text-rowing-900 tabular-nums whitespace-nowrap">${formatRemaining(ev.ms - now, perfNow)}</div>
         </div>
       `).join('');
     }
@@ -530,7 +524,7 @@
           el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
         } else {
           el.textContent = formatRemaining(diff, perfNow);
-          el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
+          el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums whitespace-nowrap';
         }
       });
     }
@@ -559,7 +553,7 @@
           <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-100">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="inline-block px-3 py-1 rounded-full text-xs font-black ${pillClass}">${item.time}</span>
-              <span data-event-ms="${ms}" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">計算中</span>
+              <span data-event-ms="${ms}" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums whitespace-nowrap">計算中</span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-slate-800 mt-2">${item.title}</h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">${item.note}</p>
