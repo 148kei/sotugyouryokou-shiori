@@ -153,7 +153,7 @@
   </nav>
 
   <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- 1. 日程（DAY切替＋縦タイムライン） -->
+    <!-- 1. 日程（DAY切替＋次の予定カウントダウン＋縦タイムライン） -->
     <section id="panel-schedule" class="tab-panel space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-lg sm:text-xl font-black text-rowing-900 flex items-center gap-2.5">
@@ -163,6 +163,19 @@
           旅のタイムライン
         </h2>
         <span class="text-xs font-bold text-slate-500">タップで切替</span>
+      </div>
+
+      <!-- 次の予定リアルタイムカウントダウン -->
+      <div id="next-event-box" class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0c5ea8] flex items-center gap-1.5">
+            <i class="fa-regular fa-bell text-amber-500"></i> 次の予定まで
+          </div>
+          <div id="next-event-title" class="text-sm sm:text-base font-black text-slate-800 mt-0.5 truncate">確認中...</div>
+        </div>
+        <div id="next-event-countdown" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-rowing-900 font-black tabular-nums text-sm sm:text-base shrink-0">
+          --:--:--
+        </div>
       </div>
 
       <!-- DAY 1〜4 切替タブ -->
@@ -353,18 +366,38 @@
   </footer>
 
   <script>
-    // 日程データ（DAY 1〜4）
+    // 当日行程データ（PDF反映＋各予定の開始日時 ISO文字列）
     const itineraryData = {
       1: {
         dayLabel: 'DAY 1 ｜ 2027年3月14日(日)',
         title: '米子出発 → 堺市防災学習 → 大阪',
         icon: 'fa-bus',
         items: [
-          { time: '06:25', type: 'blue', title: '米子駅 集合', note: '※朝食は原則家で食べるか、軽食を持参してください。' },
-          { time: '06:45 - 10:45', type: 'blue', title: '高速バス移動（米子駅 → 弁天営業所）', note: '大阪弁天行き高速バス（5,400円）' },
-          { time: '昼食', type: 'orange', title: '弁天駅周辺で昼食 ＆ コインロッカー', note: '荷物預け目安 1,000円' },
-          { time: '14:00 - 15:30', type: 'blue', title: '堺市総合防災センター（災害学習）', note: '見学・体験学習' },
-          { time: '夕方〜夜', type: 'orange', title: 'チェックイン ＆ 夕食はカレー作り', note: 'Koti Sopo Universal Bay 2 by Liaison（共有財目安 3,500円）' }
+          { time: '06:25', at: '2027-03-14T06:25:00+09:00', type: 'blue', title: '米子駅集合', note: '朝食は原則家で食べるか軽食を持参' },
+          { time: '06:45', at: '2027-03-14T06:45:00+09:00', type: 'blue', title: '米子駅発', note: '高速バス（大阪弁天行き）' },
+          { time: '10:45', at: '2027-03-14T10:45:00+09:00', type: 'blue', title: '弁天営業所着', note: '到着' },
+          { time: '11:00', at: '2027-03-14T11:00:00+09:00', type: 'orange', title: '昼食', note: '弁天駅周辺' },
+          { time: '12:00', at: '2027-03-14T12:00:00+09:00', type: 'blue', title: '弁天町駅集合', note: '移動準備' },
+          { time: '12:16', at: '2027-03-14T12:16:00+09:00', type: 'blue', title: '弁天町駅発', note: 'JR移動' },
+          { time: '12:36', at: '2027-03-14T12:36:00+09:00', type: 'blue', title: '三国ヶ丘駅着', note: '乗り換え' },
+          { time: '12:50', at: '2027-03-14T12:50:00+09:00', type: 'blue', title: '三国ヶ丘駅発', note: '南海高野線' },
+          { time: '12:57', at: '2027-03-14T12:57:00+09:00', type: 'blue', title: '初芝駅着', note: 'バス停へ移動' },
+          { time: '13:02', at: '2027-03-14T13:02:00+09:00', type: 'blue', title: '初芝駅前バス停発', note: 'バス移動' },
+          { time: '13:12', at: '2027-03-14T13:12:00+09:00', type: 'blue', title: '船戸下バス停着', note: '徒歩移動' },
+          { time: '13:50', at: '2027-03-14T13:50:00+09:00', type: 'blue', title: '堺市防災センター', note: '到着・受付' },
+          { time: '14:00', at: '2027-03-14T14:00:00+09:00', type: 'blue', title: '真・体験コース開始', note: '災害学習' },
+          { time: '15:30', at: '2027-03-14T15:30:00+09:00', type: 'blue', title: '真・体験コース終了', note: 'バス停へ移動' },
+          { time: '15:50', at: '2027-03-14T15:50:00+09:00', type: 'blue', title: '船戸下バス停発', note: 'バス移動' },
+          { time: '16:01', at: '2027-03-14T16:01:00+09:00', type: 'blue', title: '初芝駅前バス停着', note: '駅へ移動' },
+          { time: '16:06', at: '2027-03-14T16:06:00+09:00', type: 'blue', title: '初芝駅発', note: '南海高野線' },
+          { time: '16:15', at: '2027-03-14T16:15:00+09:00', type: 'blue', title: '三国ヶ丘駅着', note: '乗り換え' },
+          { time: '16:30', at: '2027-03-14T16:30:00+09:00', type: 'blue', title: '三国ヶ丘駅発', note: 'JR移動' },
+          { time: '16:50', at: '2027-03-14T16:50:00+09:00', type: 'blue', title: '弁天駅着', note: '宿へ移動' },
+          { time: '17:00', at: '2027-03-14T17:00:00+09:00', type: 'orange', title: 'Koti Sopo Universal Bay 2 by Liaisonチェックイン', note: '荷物整理' },
+          { time: '20:00頃', at: '2027-03-14T20:00:00+09:00', type: 'orange', title: '大阪ぶらり（食材購入）＆カレーづくり', note: '食材を買うのを忘れない！' },
+          { time: '21:00', at: '2027-03-14T21:00:00+09:00', type: 'orange', title: '食事', note: 'カレー' },
+          { time: '21:30以降', at: '2027-03-14T21:30:00+09:00', type: 'orange', title: '自由時間', note: '明日の準備' },
+          { time: '00:00', at: '2027-03-15T00:00:00+09:00', type: 'blue', title: '就寝', note: 'DAY 1 終了' }
         ]
       },
       2: {
@@ -372,36 +405,129 @@
         title: 'ひらかたパーク → 舞洲BBQ',
         icon: 'fa-fire-burner',
         items: [
-          { time: '朝', type: 'blue', title: '弁天町駅 → 枚方公園駅', note: '移動費目安 600円' },
-          { time: '午前〜午後', type: 'blue', title: 'ひらかたパーク', note: '入場・フリーパス目安 5,300円' },
-          { time: '17:00 - 21:00', type: 'orange', title: 'BBQ（The Day BBQ Osaka）', note: '柳田先輩ほかOB/OG合流予定（食材は共有財目安 11,000円）' },
-          { time: '夜', type: 'blue', title: '舞洲アクティブバス利用 → 宿へ帰着', note: '明日に備えて休養' }
+          { time: '07:20', at: '2027-03-15T07:20:00+09:00', type: 'blue', title: '起床', note: 'おはようございます' },
+          { time: '07:30', at: '2027-03-15T07:30:00+09:00', type: 'orange', title: '朝食づくり', note: '協力して準備' },
+          { time: '07:45', at: '2027-03-15T07:45:00+09:00', type: 'orange', title: '朝食', note: '8時以降準備' },
+          { time: '08:30', at: '2027-03-15T08:30:00+09:00', type: 'blue', title: '弁天駅集合', note: '出発準備' },
+          { time: '08:37', at: '2027-03-15T08:37:00+09:00', type: 'blue', title: '弁天駅発', note: 'JR移動' },
+          { time: '09:05', at: '2027-03-15T09:05:00+09:00', type: 'blue', title: '京橋駅着', note: '乗り換え' },
+          { time: '09:13', at: '2027-03-15T09:13:00+09:00', type: 'blue', title: '京橋駅発', note: '京阪本線' },
+          { time: '09:35', at: '2027-03-15T09:35:00+09:00', type: 'blue', title: '枚方公園駅着', note: 'パークへ移動' },
+          { time: '10:00以降', at: '2027-03-15T10:00:00+09:00', type: 'orange', title: 'ひらかたパーク', note: '満喫！' },
+          { time: '15:30', at: '2027-03-15T15:30:00+09:00', type: 'blue', title: 'ひらかたパーク終了', note: '駅へ移動' },
+          { time: '15:49', at: '2027-03-15T15:49:00+09:00', type: 'blue', title: '枚方公園駅発', note: '京阪本線' },
+          { time: '16:10', at: '2027-03-15T16:10:00+09:00', type: 'blue', title: '京橋駅着', note: '乗り換え' },
+          { time: '16:22', at: '2027-03-15T16:22:00+09:00', type: 'blue', title: '京橋駅発', note: 'JR移動' },
+          { time: '16:43', at: '2027-03-15T16:43:00+09:00', type: 'blue', title: '桜島駅着', note: 'バス乗り場へ' },
+          { time: '16:54', at: '2027-03-15T16:54:00+09:00', type: 'blue', title: '2系統舞洲アクティブバスに乗車', note: '舞洲へ移動' },
+          { time: '17:09', at: '2027-03-15T17:09:00+09:00', type: 'blue', title: 'ホテルロッジ舞洲前着', note: '会場へ' },
+          { time: '17:20', at: '2027-03-15T17:20:00+09:00', type: 'orange', title: 'BBQ開始', note: 'The Day BBQ Osaka（柳田先輩合流予定）' },
+          { time: '21:28', at: '2027-03-15T21:28:00+09:00', type: 'blue', title: 'ホテルロッジ舞洲前発', note: 'バス移動' },
+          { time: '21:44', at: '2027-03-15T21:44:00+09:00', type: 'blue', title: '桜島駅着', note: '乗り換え' },
+          { time: '21:54', at: '2027-03-15T21:54:00+09:00', type: 'blue', title: '桜島駅発', note: 'JR移動' },
+          { time: '22:10', at: '2027-03-15T22:10:00+09:00', type: 'blue', title: '弁天駅着', note: '宿へ移動' },
+          { time: '22:20', at: '2027-03-15T22:20:00+09:00', type: 'orange', title: '帰宿・直ぐに風呂', note: '翌朝の出発に備える' },
+          { time: '22:40', at: '2027-03-15T22:40:00+09:00', type: 'blue', title: '就寝', note: 'DAY 2 終了' }
         ]
       },
       3: {
         dayLabel: 'DAY 3 ｜ 2027年3月16日(火)',
-        title: '京都観光 ＆ 調整枠',
+        title: '清水寺 → 京都観光',
         icon: 'fa-torii-gate',
         items: [
-          { time: '朝', type: 'blue', title: '弁天町駅 → 大阪駅 → 京都駅', note: '混雑状況に合わせてルート調整' },
-          { time: '日中', type: 'blue', title: '京都観光', note: '地下鉄・バス乗り放題 1,100円 ／ 拝観・入場目安 3,000円' },
-          { time: '夜', type: 'orange', title: '先輩方との合流・調整枠 ／ 自由夕食', note: '5名で相談して決定（共有財目安 3,500円）' }
+          { time: '05:30', at: '2027-03-16T05:30:00+09:00', type: 'blue', title: '起床', note: '5:40 準備' },
+          { time: '06:00前', at: '2027-03-16T05:55:00+09:00', type: 'orange', title: '弁天駅セブンで朝食', note: '出発前調達' },
+          { time: '06:15', at: '2027-03-16T06:15:00+09:00', type: 'blue', title: '弁天駅発', note: 'JR移動' },
+          { time: '06:23', at: '2027-03-16T06:23:00+09:00', type: 'blue', title: '大阪駅着', note: '乗り換え' },
+          { time: '06:33', at: '2027-03-16T06:33:00+09:00', type: 'blue', title: '大阪駅発', note: '京都線' },
+          { time: '07:01', at: '2027-03-16T07:01:00+09:00', type: 'blue', title: '京都駅着', note: 'バス一日券購入' },
+          { time: '07:10', at: '2027-03-16T07:10:00+09:00', type: 'blue', title: '1日無料券購入', note: '市バス乗り場へ' },
+          { time: '07:19', at: '2027-03-16T07:19:00+09:00', type: 'blue', title: '祇園・北大路バスターミナル【206】発', note: '市バス移動' },
+          { time: '07:40', at: '2027-03-16T07:40:00+09:00', type: 'blue', title: '五条坂バス停着', note: '徒歩で清水寺へ' },
+          { time: '08:00', at: '2027-03-16T08:00:00+09:00', type: 'orange', title: '清水寺観光', note: '朝の京都散策' },
+          { time: '09:10', at: '2027-03-16T09:10:00+09:00', type: 'orange', title: '清水寺観光終了・京都観光', note: '市内を自由散策' },
+          { time: '20:00', at: '2027-03-16T20:00:00+09:00', type: 'blue', title: '京都駅集合', note: '点呼・確認' },
+          { time: '20:14', at: '2027-03-16T20:14:00+09:00', type: 'blue', title: '京都駅発', note: 'JR移動' },
+          { time: '20:43', at: '2027-03-16T20:43:00+09:00', type: 'blue', title: '大阪駅着', note: '乗り換え' },
+          { time: '20:47', at: '2027-03-16T20:47:00+09:00', type: 'blue', title: '大阪駅発', note: 'JR移動' },
+          { time: '20:55', at: '2027-03-16T20:55:00+09:00', type: 'blue', title: '弁天駅着', note: '宿へ移動' },
+          { time: '21:00', at: '2027-03-16T21:00:00+09:00', type: 'orange', title: '帰宿・自由時間', note: '荷物整理開始' },
+          { time: '00:00', at: '2027-03-17T00:00:00+09:00', type: 'blue', title: '就寝', note: 'DAY 3 終了' }
         ]
       },
       4: {
         dayLabel: 'DAY 4 ｜ 2027年3月17日(水)',
-        title: '体験学習 → 大阪出発 → 米子帰着',
+        title: 'カップヌードルミュージアム → 大阪巡り → 米子帰着',
         icon: 'fa-flag-checkered',
         items: [
-          { time: '午前', type: 'blue', title: 'カップヌードルミュージアム', note: '体験学習（事前予約状況を確認）' },
-          { time: '昼', type: 'orange', title: '大阪市内でお土産・軽食', note: '集合時間に余裕をもって移動' },
-          { time: '15:20', type: 'blue', title: '弁天営業所付近 集合', note: 'トイレ・飲み物を事前に済ませる' },
-          { time: '15:50 - 20:00', type: 'blue', title: '高速バス移動（弁天営業所 → 米子駅）', note: '到着後、解散' }
+          { time: '07:30', at: '2027-03-17T07:30:00+09:00', type: 'blue', title: '起床', note: '最終日' },
+          { time: '07:40', at: '2027-03-17T07:40:00+09:00', type: 'orange', title: '朝食づくり', note: '食材を使い切る' },
+          { time: '07:50', at: '2027-03-17T07:50:00+09:00', type: 'orange', title: '朝食', note: '8:00 片付けなど' },
+          { time: '08:30', at: '2027-03-17T08:30:00+09:00', type: 'orange', title: 'チェックアウト・ロッカー使用', note: '弁天駅のコインロッカーに荷物を預ける' },
+          { time: '08:50', at: '2027-03-17T08:50:00+09:00', type: 'blue', title: '弁天駅発', note: 'JR移動' },
+          { time: '08:59', at: '2027-03-17T08:59:00+09:00', type: 'blue', title: '大阪駅着', note: '徒歩で大阪梅田まで移動' },
+          { time: '09:10', at: '2027-03-17T09:10:00+09:00', type: 'blue', title: '阪急宝塚線急行 宝塚行に乗車・発', note: '梅田発' },
+          { time: '09:28', at: '2027-03-17T09:28:00+09:00', type: 'blue', title: '池田着・徒歩移動', note: 'ミュージアムへ' },
+          { time: '09:30', at: '2027-03-17T09:30:00+09:00', type: 'orange', title: 'カップヌードルミュージアム', note: '体験学習' },
+          { time: '11:00', at: '2027-03-17T11:00:00+09:00', type: 'orange', title: 'ミュージアム終了・大阪巡り', note: 'お土産・昼食' },
+          { time: '15:20', at: '2027-03-17T15:20:00+09:00', type: 'blue', title: '弁天駅集合', note: 'ロッカー回収・トイレ済ませる' },
+          { time: '15:50', at: '2027-03-17T15:50:00+09:00', type: 'blue', title: '弁天営業所発', note: '高速バス（米子行き）' },
+          { time: '20:00', at: '2027-03-17T20:00:00+09:00', type: 'blue', title: '米子駅着・解散', note: 'お疲れ様でした！' }
         ]
       }
     };
 
+    const allEvents = Object.entries(itineraryData)
+      .flatMap(([day, data]) => data.items.map((item) => ({ ...item, day: Number(day), ms: new Date(item.at).getTime() })))
+      .sort((a, b) => a.ms - b.ms);
+
+    let currentDay = 1;
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return '終了';
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      if (days > 0) return `あと${days}日 ${hours}時間${String(minutes).padStart(2, '0')}分`;
+      if (hours > 0) return `あと${hours}時間${String(minutes).padStart(2, '0')}分${String(seconds).padStart(2, '0')}秒`;
+      return `あと${minutes}分${String(seconds).padStart(2, '0')}秒`;
+    }
+
+    function updateNextEventBanner() {
+      const titleEl = document.getElementById('next-event-title');
+      const cdEl = document.getElementById('next-event-countdown');
+      if (!titleEl || !cdEl) return;
+
+      const now = Date.now();
+      const next = allEvents.find((ev) => ev.ms > now);
+      if (!next) {
+        titleEl.textContent = '全行程終了（お疲れ様でした！）';
+        cdEl.textContent = '完了';
+        return;
+      }
+      titleEl.textContent = `DAY${next.day} ${next.time} ｜ ${next.title}`;
+      cdEl.textContent = formatRemaining(next.ms - now);
+    }
+
+    function updateCardCountdowns() {
+      const now = Date.now();
+      document.querySelectorAll('[data-event-ms]').forEach((el) => {
+        const ms = Number(el.dataset.eventMs);
+        const diff = ms - now;
+        if (diff <= 0) {
+          el.textContent = '終了';
+          el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
+        } else {
+          el.textContent = formatRemaining(diff);
+          el.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
+        }
+      });
+    }
+
     function renderDay(day) {
+      currentDay = day;
       const data = itineraryData[day] || itineraryData[1];
       const banner = document.getElementById('day-banner');
       const timeline = document.getElementById('day-timeline');
@@ -416,12 +542,16 @@
       `;
 
       timeline.innerHTML = data.items.map((item) => {
+        const ms = new Date(item.at).getTime();
         const pillClass = item.type === 'orange'
           ? 'bg-amber-100 text-amber-800'
           : 'bg-sky-100 text-rowing-800';
         return `
           <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-100">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-black ${pillClass}">${item.time}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-black ${pillClass}">${item.time}</span>
+              <span data-event-ms="${ms}" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">計算中</span>
+            </div>
             <h3 class="text-base sm:text-lg font-black text-slate-800 mt-2">${item.title}</h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">${item.note}</p>
           </div>
@@ -438,6 +568,8 @@
         if (top) top.className = isActive ? 'text-[11px] font-bold text-[#0c5ea8]' : 'text-[11px] font-bold text-slate-500';
         if (bottom) bottom.className = isActive ? 'text-xs sm:text-sm font-black text-rowing-900' : 'text-xs sm:text-sm font-bold text-slate-700';
       });
+
+      updateCardCountdowns();
     }
 
     document.querySelectorAll('.day-btn').forEach((btn) => {
@@ -576,7 +708,7 @@
 
     renderCollect();
 
-    // カウントダウン
+    // カウントダウン（全体＋次の予定＋各カード）
     const startDate = new Date('2027-03-14T06:25:00+09:00').getTime();
     const endDate = new Date('2027-03-17T20:00:00+09:00').getTime();
 
@@ -611,6 +743,9 @@
         if (statusEl) statusEl.textContent = 'お疲れ様でした！';
         renderDiff(0);
       }
+
+      updateNextEventBanner();
+      updateCardCountdowns();
     }
 
     updateCountdown();
